@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/archivo/wdth-italic.css";
+
+/* Colors come from the RIS logo: black, electric blue and silver. */
+@theme {
+  --color-night: #07090c;
+  --color-coal: #0e1217;
+  --color-coal-2: #151b22;
+  --color-coal-3: #1d252e;
+  --color-edge: #2a333d;
+  --color-silver: #d0d4d9;
+  --color-mute: #9aa4af;
+  --color-blue: #0a94e0;
+  --color-blue-hi: #35b4ff;
+  --color-blue-deep: #035f93;
+  --color-blue-ink: #031a28;
+  --color-viber: #7360f2;
+  --color-warn: #ff5a4f;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Inter Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-night text-silver font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-white;
+    font-stretch: 112%;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue-hi);
+    outline-offset: 2px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  ::selection { background: var(--color-blue); color: #fff; }
+}
+
+@utility btn {
+  @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 text-base font-semibold no-underline transition-colors;
+}
+
+@layer components {
+  .btn-blue { @apply btn bg-blue text-white hover:bg-blue-hi hover:text-blue-ink; }
+  .btn-ghost { @apply btn border border-edge bg-coal-2 text-white hover:border-blue; }
+  .btn-viber { @apply btn bg-viber text-white hover:bg-[#5f4ce0]; }
+  .card { @apply rounded-2xl border border-edge bg-coal; }
+  .h2 { @apply font-display text-[26px] font-extrabold italic leading-[1.05] md:text-[40px]; }
+  .eyebrow { @apply text-[13px] font-bold uppercase tracking-[0.14em] text-blue-hi; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .display { font-stretch: 118%; @apply font-display font-black italic; }
+}
+
+/* Brushed metal texture used behind the dark sections */
+.metal {
+  background:
+    radial-gradient(1200px 400px at 80% -10%, rgb(10 148 224 / 0.16), transparent 60%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.012) 0 2px, transparent 2px 5px),
+    var(--color-night);
+}
+
+/* Glossy sweep across painted surfaces */
+@keyframes gloss {
+  0%, 55% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

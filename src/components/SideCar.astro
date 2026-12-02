@@ -1,0 +1,80 @@
+---
+// Modern hatchback, side view, original drawing. Used in the hero and in "Kako radimo".
+// stages = true adds the repair layers on the front door (damage, metal, primer, gloss).
+import Wheel from './Wheel.astro';
+interface Props { stages?: boolean; shine?: boolean; class?: string; uid: string }
+const { stages = false, shine = false, class: className, uid } = Astro.props;
+const body = 'M50,190 L36,182 Q26,158 38,144 Q60,132 168,116 L236,76 Q250,66 272,64 L400,62 Q422,63 438,72 L516,110 Q552,116 564,132 Q574,156 568,180 L556,190 L506,190 A48,48 0 0 0 410,190 L192,190 A48,48 0 0 0 96,190 Z';
+// Front door area, clipped to the body
+const door = 'M196,118 L336,118 L336,186 L196,186 Z';
+---
+<svg viewBox="0 0 600 250" class={className} role="img" aria-label="Ilustracija automobila">
+  <defs>
+    <clipPath id={`body-${uid}`}><path d={body} /></clipPath>
+    <clipPath id={`door-${uid}`}><path d={door} /></clipPath>
+    <linearGradient id={`shine-${uid}`} x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="300" cy="236" rx="270" ry="9" fill="#000" opacity="0.55" />
+
+  <!-- Body -->
+  <path d={body} fill="url(#g-paint)" data-paint />
+  <g clip-path={`url(#body-${uid})`}>
+    <path d="M30,150 Q300,128 580,138 L580,146 Q300,138 30,160 Z" fill="#fff" opacity="0.18" />
+    <path d="M30,176 L580,176 L580,200 L30,200 Z" fill="#000" opacity="0.28" />
+    {shine && <rect class="car-shine" x="0" y="40" width="90" height="170" fill={`url(#shine-${uid})`} />}
+    {stages && (
+      <g clip-path={`url(#door-${uid})`}>
+        <g class="st-layer" data-st="damage">
+          <path d="M232,136 Q262,158 300,144 Q282,170 246,166 Q228,156 232,136 Z" fill="#02314c" opacity="0.8" />
+          <path d="M236,140 Q262,156 294,147" stroke="#8fd3ff" stroke-width="1.4" fill="none" opacity="0.7" />
+          <path d="M212,128 L318,174 M220,124 L326,166 M206,142 L300,182" stroke="#d7e2ea" stroke-width="1.2" opacity="0.85" />
+        </g>
+        <g class="st-layer" data-st="metal">
+          <ellipse cx="266" cy="152" rx="54" ry="31" fill="#aab3bc" />
+          <ellipse cx="266" cy="152" rx="54" ry="31" fill="none" stroke="#5d6770" stroke-width="1" />
+          <path d="M226,146 Q266,140 306,150" stroke="#eef2f5" stroke-width="2" fill="none" opacity="0.7" />
+        </g>
+        <g class="st-layer" data-st="primer">
+          <rect x="190" y="110" width="150" height="80" fill="#8f979f" />
+          <ellipse cx="266" cy="152" rx="46" ry="26" fill="#b0a68a" opacity="0.85" />
+        </g>
+        <g class="st-layer" data-st="gloss">
+          <rect class="st-shine" x="150" y="100" width="60" height="100" fill={`url(#shine-${uid})`} />
+        </g>
+      </g>
+    )}
+  </g>
+
+  <!-- Windows -->
+  <path d="M186,116 L242,82 Q252,75 268,74 L330,73 L330,116 Z" fill="url(#g-glass)" />
+  <path d="M340,73 L398,72 Q414,73 426,80 L488,112 L340,116 Z" fill="url(#g-glass)" />
+  <path d="M190,114 L240,85" stroke="#fff" stroke-width="2" opacity="0.18" />
+
+  <!-- Panel seams and handles -->
+  <g stroke="#022a42" stroke-width="1.6" fill="none" opacity="0.9">
+    <path d="M196,118 L196,186" />
+    <path d="M336,118 L336,186" />
+    <path d="M466,116 Q474,150 462,188" />
+    <path d="M170,118 Q178,150 168,170" />
+  </g>
+  <rect x="300" y="130" width="22" height="5" rx="2.5" fill="#022a42" />
+  <rect x="436" y="130" width="22" height="5" rx="2.5" fill="#022a42" />
+
+  <!-- Mirror -->
+  <path d="M188,118 Q196,104 212,108 L210,120 Z" fill="#0a7fc0" stroke="#022a42" stroke-width="1" />
+
+  <!-- Lights -->
+  <path d="M40,146 Q70,136 104,132 L98,146 Q66,150 44,156 Z" fill="#e8f6ff" />
+  <path d="M46,148 Q72,141 96,138" stroke="#35b4ff" stroke-width="2" fill="none" />
+  <path d="M556,128 Q566,136 568,150 L546,146 Q544,136 546,128 Z" fill="#ff5a4f" />
+  <path d="M34,172 L70,172" stroke="#05121b" stroke-width="5" stroke-linecap="round" />
+  <path d="M520,176 L566,176" stroke="#05121b" stroke-width="5" stroke-linecap="round" />
+
+  <Wheel x={144} y={190} r={40} />
+  <Wheel x={458} y={190} r={40} />
+</svg>

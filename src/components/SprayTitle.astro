@@ -1,0 +1,68 @@
+---
+// A heading that a spray gun paints while the visitor scrolls.
+// The real text is always in the page (for Google and screen readers); the effect is only visual.
+import SprayGun from './SprayGun.astro';
+interface Props { text: string; id?: string; eyebrow?: string }
+const { text, id, eyebrow } = Astro.props;
+---
+<div class="spray" data-spray data-scroll data-start="0.9" data-end="0.38">
+  {eyebrow && <p class="eyebrow m-0 mb-2">{eyebrow}</p>}
+  <div class="spray-wrap">
+    <h2 id={id} class="spray-h display m-0">
+      <span class="spray-base">{text}</span>
+      <span class="spray-fill" aria-hidden="true">{text}</span>
+    </h2>
+    <div class="spray-gun" aria-hidden="true"><SprayGun class="h-full w-full" /></div>
+  </div>
+  <canvas class="spray-mist" aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .spray { position: relative; --p: 0; }
+  .spray-wrap { position: relative; display: inline-block; }
+  .spray-h { position: relative; font-size: clamp(40px, 11vw, 96px); line-height: 0.95; letter-spacing: -0.01em; color: transparent; }
+  .spray-base { -webkit-text-stroke: 1.5px #3b4652; }
+  .spray-fill {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, #8fd8ff 0%, #35b4ff 30%, #0a94e0 60%, #035f93 100%);
+    -webkit-background-clip: text; background-clip: text;
+    clip-path: inset(-10% calc((1 - var(--p)) * 100%) -10% 0);
+  }
+  .spray-gun {
+    position: absolute; top: 0; left: calc(var(--p) * 100%);
+    width: clamp(70px, 14vw, 130px); aspect-ratio: 1;
+    transform: translate(-2%, -78%) rotate(-24deg);
+    transform-origin: 0 48%;
+    opacity: calc(1 - max(0, (var(--p) - 0.92) * 12.5));
+    pointer-events: none;
+    filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.5));
+  }
+  .spray-mist { position: absolute; inset: -60px -40px; width: calc(100% + 80px); height: calc(100% + 120px); pointer-events: none; }
+</style>
+
+<script>
+  import { onProgress, particles, reduced } from '../scripts/motion';
+  document.querySelectorAll<HTMLElement>('[data-spray]').forEach((root) => {
+    const canvas = root.querySelector<HTMLCanvasElement>('.spray-mist')!;
+    const wrap = root.querySelector<HTMLElement>('.spray-wrap')!;
+    if (reduced) { canvas.remove(); root.querySelector('.spray-gun')?.remove(); return; }
+    const mist = particles(canvas);
+    let last = 0;
+    onProgress(root, (p) => {
+      const delta = Math.abs(p - last);
+      last = p;
+      if (p <= 0.01 || p >= 0.97 || delta === 0) return;
+      // nozzle position in canvas coordinates
+      const cr = canvas.getBoundingClientRect();
+      const wr = wrap.getBoundingClientRect();
+      const x = wr.left - cr.left + wr.width * p;
+      const y = wr.top - cr.top + wr.height * 0.12;
+      const n = Math.min(40, Math.ceil(delta * 900));
+      for (let i = 0; i < n; i++) {
+        const a = Math.PI * (0.55 + Math.random() * 0.35);
+        const s = 1.5 + Math.random() * 3.5;
+        mist.add({ x, y, vx: Math.cos(a) * s * 0.7, vy: Math.sin(a) * s, life: 0, max: 26 + Math.random() * 24, r: 1 + Math.random() * 2.2, color: Math.random() < 0.7 ? '#35b4ff' : '#0a94e0' });
+      }
+    });
+  });
+</script>

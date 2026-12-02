@@ -1,0 +1,323 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import CarMap from '../components/CarMap.astro';
+import { calcData, formatRsd, PANELS } from '../data/prices';
+import { telHref, viberHref } from '../data/site';
+import { url } from '../scripts/url';
+
+const data = calcData();
+---
+<Layout
+  page="calc"
+  title="Kalkulator cene limarije i farbanja | Auto servis RIS, Lazarevac"
+  description="Označite oštećene delove automobila i odmah vidite okvirnu cenu farbanja, limarije i poliranja. Procenu pošaljite na Viber zajedno sa slikama."
+  crumbs={[{ label: 'Kalkulator' }]}
+>
+  <section class="metal border-b border-edge">
+    <div class="container-x flex flex-col gap-3 py-8 md:py-12">
+      <p class="eyebrow m-0">Kalkulator</p>
+      <h1 class="display m-0 text-[32px] leading-[1.02] md:text-[50px]">Koliko košta popravka?</h1>
+      <p class="m-0 max-w-[62ch] leading-relaxed text-mute">Dodirnite oštećeni deo na autu i izaberite šta mu je. Cena je okvirna i služi da znate red veličine. Tačnu cenu kažemo kada vidimo auto ili slike.</p>
+    </div>
+  </section>
+
+  <div class="container-x grid gap-6 py-8 lg:grid-cols-[1fr_380px] lg:items-start">
+    <div class="flex flex-col gap-6">
+      <!-- 1. size -->
+      <section class="card p-5" aria-labelledby="c-size">
+        <h2 id="c-size" class="m-0 mb-3 text-lg font-extrabold italic"><span class="text-blue-hi">1.</span> Veličina vozila</h2>
+        <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby="c-size">
+          {data.sizes.map((s) => (
+            <button type="button" role="radio" data-size={s.id} class="opt flex min-h-[64px] flex-col items-center justify-center rounded-xl border border-edge bg-coal-2 px-2 py-2 text-center">
+              <b class="text-[15px] text-white">{s.label}</b><span class="text-[12px] text-mute">{s.hint}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <!-- 2. panels -->
+      <section class="card p-5" aria-labelledby="c-map">
+        <h2 id="c-map" class="m-0 mb-1 text-lg font-extrabold italic"><span class="text-blue-hi">2.</span> Oštećeni delovi</h2>
+        <p class="m-0 mb-4 text-sm text-mute">Dodirnite deo na slici ili ga izaberite iz liste ispod.</p>
+        <div class="grid items-start gap-5 md:grid-cols-[230px_1fr]">
+          <CarMap uid="calc" class="mx-auto w-[250px] md:w-full" />
+          <div class="flex flex-col gap-3">
+            <div class="fixed inset-0 z-[55] bg-black/60 md:hidden" data-backdrop hidden></div>
+            <div class="picker hidden rounded-2xl border border-blue bg-coal-2 p-4" data-picker tabindex="-1" aria-live="polite">
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <b class="text-white" data-picker-title></b>
+                <button type="button" class="flex size-9 items-center justify-center rounded-full border border-edge text-mute" data-picker-close aria-label="Zatvorite"><Icon name="x" size={16} /></button>
+              </div>
+              <div class="flex flex-col gap-2" data-dmg-list>
+                {data.damages.map((d) => (
+                  <button type="button" data-dmg={d.id} class="opt flex min-h-[52px] items-center justify-between gap-2 rounded-xl border border-edge bg-coal px-3.5 text-left">
+                    <span class="flex flex-col"><b class="text-[15px] text-white">{d.label}</b><span class="text-[12px] text-mute">{d.hint}</span></span>
+                    <span class="text-[12px] font-semibold text-blue-hi">{d.short}</span>
+                  </button>
+                ))}
+                <button type="button" data-dmg="" class="min-h-[44px] rounded-xl text-sm font-semibold text-mute underline">Deo nije oštećen, uklonite ga</button>
+              </div>
+            </div>
+            <label class="flex flex-col gap-1.5 text-sm font-semibold">
+              Dodajte deo iz liste
+              <select data-panel-select class="min-h-[48px] rounded-xl border border-edge bg-coal-2 px-3 text-[15px] text-white">
+                <option value="">Izaberite deo</option>
+                {PANELS.map((p) => <option value={p.id}>{p.label}</option>)}
+              </select>
+            </label>
+            <ul class="m-0 flex list-none flex-col gap-2 p-0" data-chosen></ul>
+            <p class="m-0 text-sm text-mute" data-empty>Još niste označili nijedan deo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. extras -->
+      <section class="card p-5" aria-labelledby="c-extra">
+        <h2 id="c-extra" class="m-0 mb-3 text-lg font-extrabold italic"><span class="text-blue-hi">3.</span> Dodatno</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
+            <legend class="mb-2 text-sm font-semibold">Farovi</legend>
+            {data.extras.far.map((o) => (
+              <button type="button" data-far={o.id} class="opt flex min-h-[48px] items-center justify-between rounded-xl border border-edge bg-coal-2 px-3.5 text-left text-[15px]">
+                <span class="text-white">{o.label}</span>{'min' in o && <span class="text-sm text-mute">{formatRsd(o.min)}</span>}
+              </button>
+            ))}
+          </fieldset>
+          <fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
+            <legend class="mb-2 text-sm font-semibold">Poliranje celog automobila</legend>
+            {data.extras.pol.map((o) => (
+              <button type="button" data-pol={o.id} class="opt flex min-h-[48px] items-center justify-between rounded-xl border border-edge bg-coal-2 px-3.5 text-left text-[15px]">
+                <span class="text-white">{o.label}</span>{'min' in o && <span class="text-sm text-mute">od {formatRsd(o.min)}</span>}
+              </button>
+            ))}
+          </fieldset>
+        </div>
+      </section>
+    </div>
+
+    <!-- result -->
+    <aside class="lg:sticky lg:top-[84px]" aria-labelledby="c-total">
+      <div class="overflow-hidden rounded-3xl border border-blue/60 bg-coal shadow-[0_20px_60px_rgb(10_148_224_/_0.15)]">
+        <div class="metal border-b border-edge p-5">
+          <p id="c-total" class="m-0 text-sm font-semibold text-mute">Okvirna cena</p>
+          <p class="display m-0 mt-1 text-[30px] leading-tight text-white" data-total aria-live="polite">0 RSD</p>
+          <p class="m-0 mt-1 text-sm text-blue-hi" data-extra-note hidden></p>
+        </div>
+        <div class="flex flex-col gap-4 p-5">
+          <ul class="m-0 flex list-none flex-col gap-2 p-0 text-sm" data-lines></ul>
+          <p class="m-0 hidden rounded-xl border border-edge bg-coal-2 p-3 text-sm" data-full-hint></p>
+          <div class="flex flex-col gap-2">
+            <button type="button" class="btn-viber w-full" data-send disabled><Icon name="chat" />Pošaljite procenu na Viber</button>
+            <button type="button" class="btn-ghost w-full" data-copy disabled><Icon name="copy" />Kopirajte procenu</button>
+            <a href={telHref} class="btn-blue w-full"><Icon name="phone" />Pozovite</a>
+          </div>
+          <p class="m-0 hidden rounded-xl bg-blue/15 p-3 text-sm text-white" data-toast role="status"></p>
+          <p class="m-0 text-[13px] leading-relaxed text-mute">Cena uključuje rad i materijal za farbanje. Novi delovi se plaćaju posebno, po računu. Uz procenu na Viberu pošaljite i dve do tri slike oštećenja, pa ćemo Vam brzo potvrditi cenu.</p>
+          <a href={url('/cenovnik/')} class="flex items-center gap-1 text-sm font-semibold text-white">Pogledajte ceo cenovnik<Icon name="chevron-right" size={16} /></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="application/json" id="calc-data" set:html={JSON.stringify({ ...data, viber: viberHref })} />
+</Layout>
+
+<style>
+  .opt { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .opt:hover { border-color: #3b4652; }
+  .opt[aria-checked="true"], .opt[aria-pressed="true"] { border-color: #0a94e0; background: rgb(10 148 224 / 0.14); }
+  @media (max-width: 767px) {
+    .picker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 82vh; overflow-y: auto; border-radius: 22px 22px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 50px rgb(0 0 0 / 0.6); }
+  }
+  [data-send]:disabled, [data-copy]:disabled { opacity: 0.45; cursor: not-allowed; }
+</style>
+
+<script>
+  type Range = { name: string; min: number; max: number };
+  type Data = {
+    sizes: { id: string; label: string; factor: number }[];
+    damages: { id: string; label: string; short: string; plasticOnly?: boolean }[];
+    panels: { id: string; label: string; plastic: boolean; paint: Range }[];
+    polishPart: Range;
+    extras: { far: ({ id: string; label: string } & Partial<Range>)[]; pol: ({ id: string; label: string } & Partial<Range>)[] };
+    full: Range;
+    viber: string;
+  };
+  const D: Data = JSON.parse(document.getElementById('calc-data')!.textContent!);
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const $$ = <T extends Element = HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+  const num = (n: number) => (Math.round(n / 500) * 500).toLocaleString('sr-RS').replace(/,/g, '.');
+  const fmt = (n: number) => `${num(n)} RSD`;
+  const range = (a: number, b: number) => `${num(a)} do ${num(b)} RSD`;
+
+  // ---- state, kept in the address bar so a link can be sent and opened again ----
+  const state = { size: 's', panels: new Map<string, string>(), far: '', pol: '' };
+  let active = '';
+  (function load() {
+    const q = new URLSearchParams(location.search);
+    if (D.sizes.some((s) => s.id === q.get('v'))) state.size = q.get('v')!;
+    (q.get('d') ?? '').split(',').forEach((pair) => {
+      const [p, d] = pair.split(':');
+      const panel = D.panels.find((x) => x.id === p);
+      const dmg = D.damages.find((x) => x.id === d);
+      if (panel && dmg && (!dmg.plasticOnly || panel.plastic)) state.panels.set(p, d);
+    });
+    if (D.extras.far.some((o) => o.id === q.get('f'))) state.far = q.get('f')!;
+    if (D.extras.pol.some((o) => o.id === q.get('p'))) state.pol = q.get('p')!;
+  })();
+  function save() {
+    const q = new URLSearchParams();
+    if (state.size !== 's') q.set('v', state.size);
+    if (state.panels.size) q.set('d', [...state.panels].map(([p, d]) => `${p}:${d}`).join(','));
+    if (state.far) q.set('f', state.far);
+    if (state.pol) q.set('p', state.pol);
+    const s = q.toString();
+    history.replaceState(null, '', s ? `?${s}` : location.pathname);
+  }
+
+  // ---- price ----
+  function compute() {
+    const f = D.sizes.find((s) => s.id === state.size)!.factor;
+    const lines: { label: string; text: string }[] = [];
+    const notes = new Set<string>();
+    let min = 0, max = 0, painted = 0;
+    for (const [pid, did] of state.panels) {
+      const p = D.panels.find((x) => x.id === pid)!;
+      const d = D.damages.find((x) => x.id === did)!;
+      const r = did === 'o' ? D.polishPart : p.paint;
+      const lo = r.min * f, hi = r.max * f;
+      min += lo; max += hi;
+      if (did !== 'o') painted++;
+      let text = range(lo, hi);
+      if (did === 'u') { text += ' + limarija'; notes.add('Limarski rad za udubljenja procenjujemo po slici, jer zavisi od veličine i mesta udubljenja.'); }
+      if (did === 'p') { text += ' + varenje'; notes.add('Varenje plastike procenjujemo po slici, jer zavisi od dužine pukotine i nosača.'); }
+      if (did === 'z') { text += ' + deo'; notes.add('Novi deo se plaća posebno, po računu. Kažemo Vam cenu pre naručivanja.'); }
+      lines.push({ label: `${p.label}, ${d.short.toLowerCase()}`, text });
+    }
+    const far = D.extras.far.find((o) => o.id === state.far);
+    if (far && far.min) { min += far.min; max += far.max ?? far.min; lines.push({ label: far.label, text: fmt(far.min) }); }
+    const pol = D.extras.pol.find((o) => o.id === state.pol);
+    let open = false;
+    if (pol && pol.min) { min += pol.min * f; max += pol.min * f; open = true; lines.push({ label: `Poliranje automobila, ${pol.label.toLowerCase()}`, text: `od ${fmt(pol.min * f)}` }); }
+    return { min, max, lines, notes: [...notes], painted, open };
+  }
+
+  function render() {
+    const r = compute();
+    $$('[data-size]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.size === state.size)));
+    $$('[data-far]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.far === state.far)));
+    $$('[data-pol]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pol === state.pol)));
+    $$<SVGElement>('[data-carmap] [data-panel]').forEach((el) => {
+      const d = state.panels.get(el.dataset.panel!);
+      if (d) el.dataset.dmg = d; else delete el.dataset.dmg;
+      el.toggleAttribute('data-active', el.dataset.panel === active);
+      el.setAttribute('aria-pressed', String(!!d));
+    });
+
+    const total = $('[data-total]');
+    if (!r.lines.length) total.textContent = '0 RSD';
+    else if (r.open || Math.round(r.min / 500) === Math.round(r.max / 500)) total.textContent = `${r.open ? 'od ' : ''}${fmt(r.min)}`;
+    else total.textContent = range(r.min, r.max);
+    const extra = $('[data-extra-note]');
+    extra.hidden = !r.notes.length;
+    extra.textContent = r.notes.length ? '+ stavke koje procenjujemo po slici' : '';
+
+    $('[data-lines]').innerHTML = r.lines.map((l) => `<li class="flex justify-between gap-3 border-b border-edge pb-2"><span>${l.label}</span><span class="whitespace-nowrap text-right font-semibold text-white">${l.text}</span></li>`).join('')
+      + r.notes.map((n) => `<li class="text-[13px] text-mute">${n}</li>`).join('');
+
+    const hint = $('[data-full-hint]');
+    hint.classList.toggle('hidden', r.painted < 5);
+    hint.textContent = `Kada se farba pet ili više delova, često se isplati kompletno farbanje, koje počinje od ${fmt(D.full.min)}. Pitajte nas za ponudu.`;
+
+    const chosen = $('[data-chosen]');
+    chosen.innerHTML = [...state.panels].map(([pid, did]) => {
+      const p = D.panels.find((x) => x.id === pid)!;
+      const d = D.damages.find((x) => x.id === did)!;
+      return `<li><button type="button" data-edit="${pid}" class="flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl border border-edge bg-coal-2 px-3.5 text-left"><span><b class="text-white">${p.label}</b><br><span class="text-[13px] text-mute">${d.label}</span></span><span class="text-sm font-semibold text-blue-hi">Izmenite</span></button></li>`;
+    }).join('');
+    $('[data-empty]').hidden = state.panels.size > 0;
+    $<HTMLButtonElement>('[data-send]').disabled = $<HTMLButtonElement>('[data-copy]').disabled = !r.lines.length;
+    save();
+  }
+
+  // ---- picker ----
+  const picker = $('[data-picker]');
+  const backdrop = $('[data-backdrop]');
+  backdrop.addEventListener('click', () => closePicker());
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active) closePicker(); });
+  function openPicker(pid: string) {
+    active = pid;
+    const p = D.panels.find((x) => x.id === pid)!;
+    $('[data-picker-title]').textContent = p.label;
+    $$('[data-dmg-list] [data-dmg]').forEach((b) => {
+      const d = D.damages.find((x) => x.id === b.dataset.dmg);
+      b.hidden = !!(d?.plasticOnly && !p.plastic);
+      b.setAttribute('aria-pressed', String(state.panels.get(pid) === b.dataset.dmg && b.dataset.dmg !== ''));
+      if (b.dataset.dmg === '') b.hidden = !state.panels.has(pid);
+    });
+    picker.classList.remove('hidden');
+    render();
+    backdrop.hidden = false;
+    picker.focus({ preventScroll: true });
+  }
+  function closePicker() { active = ''; picker.classList.add('hidden'); backdrop.hidden = true; render(); }
+
+  $$<SVGElement>('[data-carmap] [data-panel]').forEach((el) => {
+    el.addEventListener('click', () => openPicker(el.dataset.panel!));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(el.dataset.panel!); } });
+  });
+  $('[data-picker-close]').addEventListener('click', closePicker);
+  $$('[data-dmg-list] [data-dmg]').forEach((b) => b.addEventListener('click', () => {
+    if (!active) return;
+    if (b.dataset.dmg) state.panels.set(active, b.dataset.dmg); else state.panels.delete(active);
+    closePicker();
+  }));
+  $<HTMLSelectElement>('[data-panel-select]').addEventListener('change', (e) => {
+    const sel = e.target as HTMLSelectElement;
+    if (sel.value) openPicker(sel.value);
+    sel.value = '';
+  });
+  $('[data-chosen]').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-edit]');
+    if (b) openPicker(b.dataset.edit!);
+  });
+  $$('[data-size]').forEach((b) => b.addEventListener('click', () => { state.size = b.dataset.size!; render(); }));
+  $$('[data-far]').forEach((b) => b.addEventListener('click', () => { state.far = b.dataset.far!; render(); }));
+  $$('[data-pol]').forEach((b) => b.addEventListener('click', () => { state.pol = b.dataset.pol!; render(); }));
+
+  // ---- share ----
+  function summary() {
+    const r = compute();
+    const size = D.sizes.find((s) => s.id === state.size)!.label.toLowerCase();
+    return [
+      'Dobar dan, zanima me procena za popravku.',
+      `Vozilo: ${size}. Marka i model: `,
+      ...r.lines.map((l) => `- ${l.label}: ${l.text}`),
+      `Okvirno: ${$('[data-total]').textContent}`,
+      `Link procene: ${location.href}`,
+      'Šaljem i slike oštećenja.',
+    ].join('\n');
+  }
+  async function copy() {
+    const text = summary();
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    }
+  }
+  const toast = $('[data-toast]');
+  function say(msg: string) { toast.textContent = msg; toast.classList.remove('hidden'); }
+  $('[data-copy]').addEventListener('click', async () => {
+    say((await copy()) ? 'Procena je kopirana. Nalepite je u poruku.' : 'Kopiranje nije uspelo. Označite tekst ručno.');
+  });
+  $('[data-send]').addEventListener('click', async () => {
+    const ok = await copy();
+    say(ok ? 'Procena je kopirana. U Viberu je nalepite u poruku, upišite marku i model i dodajte slike.' : 'Otvaramo Viber. Opišite oštećenje i dodajte slike.');
+    setTimeout(() => (location.href = D.viber), 700);
+  });
+
+  render();
+</script>

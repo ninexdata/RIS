@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../scripts/url';
+---
+<Layout page="404" title="Stranica nije pronađena | Auto servis RIS" description="Stranica nije pronađena." noindex>
+  <section class="container-x flex flex-col items-start gap-4 py-20">
+    <p class="display m-0 text-[80px] leading-none text-blue-hi">404</p>
+    <h1 class="m-0 text-2xl font-extrabold italic">Ova stranica je skrenula sa puta</h1>
+    <a href={url('/')} class="btn-blue"><Icon name="chevron-left" />Nazad na početnu</a>
+  </section>
+</Layout>

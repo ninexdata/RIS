@@ -1,0 +1,93 @@
+---
+// A boxy 80s hatchback (original drawing, no real make or badge) drives along a road
+// while the visitor scrolls, and stops at the RIS sign in Vrbovno.
+import Wheel from './Wheel.astro';
+import { ADDRESS } from '../data/site';
+---
+<div class="road" data-road data-scroll data-start="1" data-end="0.25" aria-hidden="true">
+  <div class="road-sign">
+    <span class="road-sign-board"><b>RIS</b><small>{ADDRESS.place}</small></span>
+    <span class="road-sign-pole"></span>
+  </div>
+  <div class="road-car" data-road-car>
+    <svg viewBox="0 0 320 140" class="road-car-svg">
+      <ellipse cx="160" cy="130" rx="140" ry="6" fill="#000" opacity="0.5" />
+      <g transform="translate(320 0) scale(-1 1)">
+      <!-- body -->
+      <path d="M22,104 L18,84 Q18,74 30,72 L82,68 L112,30 Q116,26 124,26 L214,26 Q222,26 226,32 L258,68 L288,72 Q300,74 300,86 L298,104 L262,106 A26,26 0 0 0 210,106 L112,106 A26,26 0 0 0 60,106 Z" fill="#ece6d6" stroke="#2a2622" stroke-width="2" />
+      <!-- stripe -->
+      <path d="M20,88 L298,88 L298,94 L20,94 Z" fill="#0a94e0" />
+      <path d="M20,96 L298,96 L298,98 L20,98 Z" fill="#035f93" />
+      <!-- windows -->
+      <path d="M92,68 L118,34 Q120,32 124,32 L160,32 L160,68 Z" fill="#1d2a35" />
+      <path d="M166,32 L212,32 Q216,32 219,36 L246,68 L166,68 Z" fill="#1d2a35" />
+      <path d="M100,64 L120,38" stroke="#fff" stroke-width="2" opacity="0.25" />
+      <!-- door, handle, mirror -->
+      <path d="M86,70 L86,104 M166,32 L166,104" stroke="#2a2622" stroke-width="1.6" fill="none" />
+      <rect x="146" y="74" width="14" height="4" rx="2" fill="#2a2622" />
+      <path d="M86,64 L76,60 L74,68 L86,68 Z" fill="#2a2622" />
+      <!-- bumpers and lights -->
+      <rect x="10" y="98" width="30" height="8" rx="2" fill="#2a2622" />
+      <rect x="282" y="98" width="28" height="8" rx="2" fill="#2a2622" />
+      <rect x="18" y="74" width="12" height="11" rx="1" fill="#fff6cf" stroke="#2a2622" stroke-width="1.5" />
+      <rect x="290" y="74" width="9" height="12" rx="1" fill="#ff5a4f" stroke="#2a2622" stroke-width="1.5" />
+      <path d="M300,108 L312,108" stroke="#5a554e" stroke-width="4" stroke-linecap="round" />
+      </g>
+      <Wheel x={234} y={108} r={22} />
+      <Wheel x={84} y={108} r={22} />
+    </svg>
+    <canvas class="road-smoke"></canvas>
+  </div>
+  <div class="road-line"></div>
+</div>
+
+<style>
+  .road { position: relative; height: 150px; overflow: hidden; --p: 0; }
+  .road::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(#1a2028, #12171d); border-top: 1px solid #2a333d; }
+  .road-line { position: absolute; left: 0; right: 0; bottom: 16px; height: 3px; background: repeating-linear-gradient(90deg, #d0d4d9 0 34px, transparent 34px 70px); opacity: 0.35; }
+  .road-car { position: absolute; bottom: 18px; left: 0; width: clamp(170px, 26vw, 260px); transform: translateX(-110%); will-change: transform; }
+  .road-car-svg { display: block; width: 100%; animation: float 0.35s ease-in-out infinite; animation-play-state: paused; }
+  .road[data-moving] .road-car-svg { animation-play-state: running; }
+  .road-smoke { position: absolute; right: 96%; bottom: 0; width: 140px; height: 70px; pointer-events: none; }
+  .road-sign { position: absolute; right: 4%; bottom: 30px; display: flex; flex-direction: column; align-items: center; }
+  .road-sign-board { display: flex; flex-direction: column; align-items: center; padding: 6px 14px; border-radius: 6px; background: #0a94e0; color: #fff; border: 2px solid #fff; line-height: 1.05; box-shadow: 0 8px 20px rgb(0 0 0 / 0.4); }
+  .road-sign-board b { font: 900 italic 20px var(--font-display); font-stretch: 118%; }
+  .road-sign-board small { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .road-sign-pole { width: 5px; height: 40px; background: #9aa4af; }
+</style>
+
+<script>
+  import { onProgress, particles, reduced } from '../scripts/motion';
+  document.querySelectorAll<HTMLElement>('[data-road]').forEach((road) => {
+    const car = road.querySelector<HTMLElement>('[data-road-car]')!;
+    const spins = car.querySelectorAll<SVGGElement>('[data-spin]');
+    const canvas = car.querySelector<HTMLCanvasElement>('.road-smoke')!;
+    const smoke = reduced ? null : particles(canvas);
+    if (reduced) canvas.remove();
+    let last = 0;
+    let stopTimer = 0;
+    const sign = road.querySelector<HTMLElement>('.road-sign')!;
+    onProgress(road, (p) => {
+      const delta = p - last;
+      last = p;
+      // drive from outside the left edge and stop just before the sign
+      const cw = car.offsetWidth;
+      const endX = sign.offsetLeft - cw - 12;
+      const e = 1 - Math.pow(1 - p, 2);
+      car.style.transform = `translateX(${(-cw + (endX + cw) * e).toFixed(1)}px)`;
+      // wheel angle follows the distance travelled
+      const deg = p * 1800;
+      spins.forEach((g) => (g.style.transform = `rotate(${deg}deg)`));
+      if (smoke && Math.abs(delta) > 0.001) {
+        road.dataset.moving = '';
+        clearTimeout(stopTimer);
+        stopTimer = window.setTimeout(() => delete road.dataset.moving, 140);
+        const n = Math.min(6, Math.ceil(Math.abs(delta) * 200));
+        const w = canvas.getBoundingClientRect().width;
+        for (let i = 0; i < n; i++) {
+          smoke.add({ x: w - 4, y: 58 + Math.random() * 4, vx: -(0.6 + Math.random() * 1.4) * Math.sign(delta || 1), vy: -0.3 - Math.random() * 0.6, life: 0, max: 40 + Math.random() * 30, r: 3 + Math.random() * 4, color: '#9aa4af' });
+        }
+      }
+    });
+  });
+</script>

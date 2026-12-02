@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { categories, priceText } from '../data/prices';
+import { telHref, viberHref } from '../data/site';
+import { url } from '../scripts/url';
+
+const catalogLd = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Cenovnik limarije, farbanja i poliranja',
+  itemListElement: categories.map((c) => ({
+    '@type': 'OfferCatalog',
+    name: c.name,
+    itemListElement: c.items.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, description: s.includes },
+      ...(s.min !== null ? { priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'RSD', minPrice: s.min, ...(s.max !== null ? { maxPrice: s.max } : {}) } } : {}),
+    })),
+  })),
+};
+---
+<Layout
+  page="prices"
+  title="Cenovnik: farbanje auta, limarija, poliranje farova | Auto servis RIS"
+  description="Okvirne cene farbanja branika, vrata, haube i celog auta, poliranja automobila i farova i varenja plastike. Auto servis RIS, Vrbovno kod Lazarevca."
+  crumbs={[{ label: 'Cenovnik' }]}
+  schema={[catalogLd]}
+>
+  <section class="metal border-b border-edge">
+    <div class="container-x flex flex-col gap-3 py-8 md:py-12">
+      <p class="eyebrow m-0">Cenovnik</p>
+      <h1 class="display m-0 text-[32px] leading-[1.02] md:text-[50px]">Cene limarije, farbanja i poliranja</h1>
+      <p class="m-0 max-w-[64ch] leading-relaxed text-mute">Cene su okvirne i odnose se na automobil srednje veličine, kao što su Golf, Astra ili Focus. Za manje automobile cena je obično nešto niža, a za veće i SUV nešto viša. Tačnu cenu kažemo kada vidimo auto ili slike, pre početka rada.</p>
+    </div>
+  </section>
+
+  <div class="container-x grid gap-8 py-10 lg:grid-cols-[1fr_320px]">
+    <div class="flex flex-col gap-8">
+      {categories.map((c) => (
+        <section id={c.id} class="scroll-mt-24">
+          <h2 class="m-0 mb-3 text-2xl font-extrabold italic">{c.name}</h2>
+          <ul class="m-0 flex list-none flex-col gap-2 p-0">
+            {c.items.map((s) => (
+              <li class="card flex flex-col gap-2 p-4 md:flex-row md:items-start md:justify-between md:gap-6">
+                <div class="flex flex-col gap-1">
+                  <b class="text-[16px] text-white">{s.name}</b>
+                  <span class="text-sm leading-relaxed text-mute">{s.includes}</span>
+                </div>
+                <span class="whitespace-nowrap text-[15px] font-bold text-blue-hi md:text-right">{priceText(s)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <aside class="flex flex-col gap-3 lg:sticky lg:top-[84px] lg:self-start">
+      <div class="card flex flex-col gap-3 p-5">
+        <h2 class="m-0 text-lg font-extrabold italic">Kako se računa</h2>
+        <ul class="m-0 flex list-none flex-col gap-2.5 p-0 text-sm leading-relaxed">
+          <li class="flex gap-2"><Icon name="check" size={18} class="flex-none text-blue-hi" />Cena farbanja uključuje pripremu, podlogu, boju i lak.</li>
+          <li class="flex gap-2"><Icon name="check" size={18} class="flex-none text-blue-hi" />Novi delovi se plaćaju posebno, po računu, a cenu Vam kažemo pre naručivanja.</li>
+          <li class="flex gap-2"><Icon name="check" size={18} class="flex-none text-blue-hi" />Limarski rad i varenje plastike procenjujemo po slici, jer svako oštećenje je drugačije.</li>
+          <li class="flex gap-2"><Icon name="check" size={18} class="flex-none text-blue-hi" />Metalik i sedefne boje mogu biti nešto skuplje od običnih.</li>
+        </ul>
+      </div>
+      <a href={url('/kalkulator/')} class="btn-blue"><Icon name="calc" />Izračunajte svoju cenu</a>
+      <a href={viberHref} class="btn-viber"><Icon name="camera" />Pošaljite sliku na Viber</a>
+      <a href={telHref} class="btn-ghost"><Icon name="phone" />Pozovite</a>
+    </aside>
+  </div>
+</Layout>

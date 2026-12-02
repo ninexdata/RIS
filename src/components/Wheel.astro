@@ -1,0 +1,15 @@
+---
+// One wheel at (x, y) with radius r. Spinning parts carry data-spin so scripts can turn them.
+interface Props { x: number; y: number; r: number; spinClass?: string }
+const { x, y, r, spinClass = '' } = Astro.props;
+const s = r * 2;
+---
+<g transform={`translate(${x - r} ${y - r})`}>
+  <g class={`wheel-spin ${spinClass}`} data-spin style={`transform-origin:${r}px ${r}px`}>
+    <use href="#wheel-back" width={s} height={s} />
+  </g>
+  <use href="#caliper" width={s} height={s} />
+  <g class={`wheel-spin ${spinClass}`} data-spin style={`transform-origin:${r}px ${r}px`}>
+    <use href="#wheel-front" width={s} height={s} />
+  </g>
+</g>

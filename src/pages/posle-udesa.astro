@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { telHref, viberHref } from '../data/site';
+
+const steps = [
+  { tag: 'ODMAH', tone: 'warn', title: 'Zaustavite se i obezbedite mesto nezgode', items: [
+    'Uključite sva četiri pokazivača pravca.',
+    'Pre izlaska iz automobila obucite reflektujući prsluk, pa postavite sigurnosni trougao iza vozila.',
+    'Ako je moguće i ako nema povređenih, pre pomeranja vozila ih fotografišite tamo gde su stala.',
+  ] },
+  { tag: 'ODMAH', tone: 'warn', title: 'Ima li povređenih?', items: [
+    'Ako je neko povređen, pozovite hitnu pomoć na 194 i policiju na 192.',
+    'Policiju zovite i kada se ne slažete oko toga kako se nezgoda dogodila, kada drugi vozač nema polisu ili ne želi da pokaže dokumenta.',
+  ] },
+  { tag: 'NA LICU MESTA', tone: 'blue', title: 'Bez povređenih: popunite Evropski izveštaj', items: [
+    'Obrazac dobijate uz polisu obaveznog osiguranja i treba da bude u automobilu.',
+    'Popunjava se zajedno sa drugim vozačem: podaci o vozačima, vozilima, polisama i skica nezgode. Oba vozača potpisuju, a svako zadržava svoj primerak.',
+    'Pišite čitko i proverite podatke pre potpisa, jer ispravke kasnije prave probleme pri naplati štete.',
+  ] },
+  { tag: 'NA LICU MESTA', tone: 'blue', title: 'Fotografišite sve što može da zatreba', items: [
+    'Oba vozila sa svih strana, oštećenja izbliza i registarske tablice.',
+    'Polisu i saobraćajnu dozvolu drugog vozača, kao i mesto nezgode.',
+  ] },
+  { tag: 'POSLE', tone: 'mute', title: 'Prijavite štetu osiguranju', items: [
+    'Štetu prijavljujete osiguravajućoj kući vozača koji je izazvao nezgodu, na osnovu njegove polise obaveznog osiguranja.',
+    'Ako imate kasko osiguranje, štetu možete prijaviti i svom osiguravaču, pod uslovima iz Vaše polise.',
+    'Ako vozilo koje je izazvalo nezgodu nema polisu obaveznog osiguranja, zahtev se podnosi Garantnom fondu pri Udruženju osiguravača Srbije.',
+  ] },
+  { tag: 'POSLE', tone: 'mute', title: 'Ne žurite sa popravkom', items: [
+    'Osiguravač obično pravi zapisnik o oštećenju. Zato je pametno da auto ne popravljate pre nego što oštećenje pregleda i fotografiše procenitelj.',
+    'Pročitajte zapisnik pre potpisa i proverite da li su upisana sva oštećenja koja vidite.',
+  ] },
+];
+const tone: Record<string, string> = { warn: 'bg-warn/15 text-warn', blue: 'bg-blue/15 text-blue-hi', mute: 'bg-coal-3 text-silver' };
+const sources = [
+  { title: 'Zakon o obaveznom osiguranju u saobraćaju, Paragraf', url: 'https://www.paragraf.rs/propisi/zakon-o-obaveznom-osiguranju-u-saobracaju.html' },
+  { title: 'Udruženje osiguravača Srbije, Garantni fond i servisi za građane', url: 'https://www.uos.rs/' },
+  { title: 'Narodna banka Srbije, zaštita korisnika usluga osiguranja', url: 'https://www.nbs.rs/sr_RS/ciljevi-i-funkcije/zastita-korisnika-fin-usluga/' },
+];
+---
+<Layout
+  page="accident"
+  title="Šta da radite posle saobraćajne nezgode, korak po korak | Auto servis RIS"
+  description="Saobraćajna nezgoda bez povređenih ili sa povređenima: kada zvati policiju, kako popuniti Evropski izveštaj, šta fotografisati i kome prijaviti štetu."
+  crumbs={[{ label: 'Posle udesa' }]}
+>
+  <section class="metal border-b border-edge">
+    <div class="container-x flex flex-col gap-4 py-8 md:py-12">
+      <p class="eyebrow m-0">Posle udesa</p>
+      <h1 class="display m-0 text-[32px] leading-[1.02] md:text-[50px]">Imali ste udes? Polako, korak po korak.</h1>
+      <p class="m-0 max-w-[62ch] leading-relaxed text-mute">Prvo bezbednost, pa papiri, pa popravka. Ispod su koraci redom kojim ih radite.</p>
+      <div class="grid grid-cols-3 gap-2 sm:max-w-[520px]">
+        <a href="tel:194" class="flex min-h-[64px] flex-col items-center justify-center rounded-2xl bg-warn text-white no-underline"><b class="display text-2xl leading-none">194</b><span class="text-xs font-semibold">Hitna pomoć</span></a>
+        <a href="tel:192" class="flex min-h-[64px] flex-col items-center justify-center rounded-2xl bg-blue text-white no-underline"><b class="display text-2xl leading-none">192</b><span class="text-xs font-semibold">Policija</span></a>
+        <a href="tel:1987" class="flex min-h-[64px] flex-col items-center justify-center rounded-2xl border border-edge bg-coal-2 text-white no-underline"><b class="display text-2xl leading-none">1987</b><span class="text-xs font-semibold">Pomoć na putu</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container-x grid gap-8 py-10 lg:grid-cols-[1fr_320px]">
+    <ol class="m-0 flex list-none flex-col gap-3 p-0">
+      {steps.map((s, i) => (
+        <li class="card flex flex-col gap-2 p-5">
+          <div class="flex items-center gap-3">
+            <span class="display flex size-9 flex-none items-center justify-center rounded-xl bg-coal-3 text-base text-white">{i + 1}</span>
+            <span class={`rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide ${tone[s.tone]}`}>{s.tag}</span>
+          </div>
+          <h2 class="m-0 text-xl font-extrabold italic">{s.title}</h2>
+          <ul class="m-0 flex list-disc flex-col gap-1.5 pl-5 leading-relaxed text-mute marker:text-blue-hi">{s.items.map((t) => <li>{t}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+    <aside class="flex flex-col gap-3 lg:sticky lg:top-[84px] lg:self-start">
+      <div class="card flex flex-col gap-3 p-5">
+        <span class="flex size-11 items-center justify-center rounded-2xl bg-blue/15 text-blue-hi"><Icon name="shield" /></span>
+        <h2 class="m-0 text-lg font-extrabold italic">Kako možemo da pomognemo</h2>
+        <p class="m-0 text-sm leading-relaxed text-mute">Papire oko štete ne vodimo, ali Vam rado objasnimo kako da prijavite štetu i na šta da obratite pažnju u zapisniku. Kada osiguranje pregleda auto, popravku radimo kod nas.</p>
+        <a href={viberHref} class="btn-viber"><Icon name="camera" />Pošaljite sliku oštećenja</a>
+        <a href={telHref} class="btn-blue"><Icon name="phone" />Pozovite nas</a>
+      </div>
+      <div class="card p-5 text-sm leading-relaxed text-mute">
+        <b class="text-white">Izvori</b>
+        <ul class="m-0 mt-2 flex list-disc flex-col gap-1.5 pl-5">
+          {sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener" class="text-silver">{s.title}</a></li>)}
+        </ul>
+        <p class="m-0 mt-3">Ovo je opšte uputstvo, a ne pravni savet. Za uslove Vaše polise pitajte svoju osiguravajuću kuću.</p>
+      </div>
+    </aside>
+  </div>
+</Layout>

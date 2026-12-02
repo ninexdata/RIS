@@ -1,0 +1,239 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import SvgDefs from '../components/SvgDefs.astro';
+import RimLoader from '../components/RimLoader.astro';
+import { allServices } from '../data/prices';
+import { NAME, telHref, viberHref, PHONE_DISPLAY, PHONE_E164, ADDRESS, ADDRESS_LINE, HOURS, MAPS_URL, INSTAGRAM, FACEBOOK, FIRM } from '../data/site';
+import { url } from '../scripts/url';
+
+interface Crumb { label: string; href?: string }
+interface Props {
+  page: 'home' | 'calc' | 'prices' | 'accident' | 'privacy' | '404';
+  title: string;
+  description: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
+  crumbs?: Crumb[];
+  intro?: boolean;
+}
+const { page, title, description, noindex = false, schema = [], crumbs, intro = false } = Astro.props;
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(url('/og.png'), site).href;
+const mins = allServices.map((s) => s.min).filter((n): n is number => n !== null);
+
+const dayNames = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoBodyShop',
+  '@id': new URL(url('/'), site).href + '#business',
+  name: 'Auto servis RIS',
+  alternateName: NAME,
+  url: new URL(url('/'), site).href,
+  telephone: PHONE_E164,
+  image: ogImage,
+  logo: new URL(url('/icon-512.png'), site).href,
+  priceRange: `od ${Math.min(...mins)} RSD`,
+  currenciesAccepted: 'RSD',
+  address: { '@type': 'PostalAddress', streetAddress: ADDRESS.street, addressLocality: ADDRESS.place, postalCode: ADDRESS.postal, addressRegion: 'Beograd', addressCountry: 'RS' },
+  areaServed: ['Lazarevac', 'Vrbovno', 'Obrenovac', 'Lajkovac', 'Beograd'].map((name) => ({ '@type': 'Place', name })),
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: HOURS.days.map((d) => dayNames[d]), opens: `${String(HOURS.open).padStart(2, '0')}:00`, closes: `${HOURS.close}:00` }],
+  sameAs: [INSTAGRAM, FACEBOOK],
+};
+const breadcrumbLd = crumbs && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Početna', href: url('/') }, ...crumbs].map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, site).href } : {}),
+  })),
+};
+
+const nav: [string, string, Props['page'] | ''][] = [
+  ['Početna', url('/'), 'home'],
+  ['Usluge', url('/#usluge'), ''],
+  ['Kalkulator', url('/kalkulator/'), 'calc'],
+  ['Cenovnik', url('/cenovnik/'), 'prices'],
+  ['Posle udesa', url('/posle-udesa/'), 'accident'],
+  ['Kako do nas', url('/#lokacija'), ''],
+];
+---
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="48x48" href={url('/favicon.png')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={url('/icon-192.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#07090c" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="sr_RS" />
+    <meta property="og:site_name" content="Auto servis RIS" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Auto servis RIS, limarija i farbanje, Vrbovno kod Lazarevca" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body class="pb-[88px] md:pb-0">
+    <SvgDefs />
+    {intro && <RimLoader />}
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-blue focus:px-4 focus:py-3 focus:text-white">Preskočite na sadržaj</a>
+
+    <header class="sticky top-0 z-40 border-b border-edge/70 bg-night/85 backdrop-blur-md">
+      <div class="container-x flex h-[64px] items-center justify-between gap-3">
+        <a href={url('/')} class="flex items-center gap-2.5 text-white no-underline" aria-label="Auto servis RIS, početna">
+          <img src={url('/logo.png')} alt="" width="44" height="44" class="size-11 rounded-full ring-1 ring-edge" />
+          <span class="flex flex-col leading-none">
+            <span class="display text-[22px] tracking-tight">RIS</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-mute">auto servis</span>
+          </span>
+        </a>
+        <nav class="hidden items-center gap-6 text-sm font-semibold lg:flex" aria-label="Glavni meni">
+          {nav.map(([label, href, key]) => (
+            <a href={href} aria-current={key === page ? 'page' : undefined} class:list={['no-underline transition-colors hover:text-blue-hi', key === page ? 'text-blue-hi' : 'text-silver']}>{label}</a>
+          ))}
+        </nav>
+        <div class="flex items-center gap-2">
+          <span class="hidden items-center gap-1.5 rounded-full border border-edge px-3 py-1.5 text-xs font-semibold text-mute sm:flex" data-open-badge hidden></span>
+          <a href={telHref} class="hidden min-h-[44px] items-center gap-2 rounded-full bg-blue px-4 text-sm font-bold text-white no-underline hover:bg-blue-hi hover:text-blue-ink md:flex">
+            <Icon name="phone" size={16} />{PHONE_DISPLAY}
+          </a>
+          <button type="button" class="flex size-11 cursor-pointer items-center justify-center rounded-full border border-edge bg-transparent text-white lg:hidden" aria-expanded="false" aria-controls="menu-panel" aria-label="Otvorite meni" data-menu-btn>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="fixed inset-0 z-50 lg:hidden" data-menu-root hidden>
+      <div class="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-200 data-[open=true]:opacity-100" data-menu-overlay></div>
+      <nav id="menu-panel" aria-label="Glavni meni" data-menu-panel class="absolute inset-y-0 left-0 flex w-[86%] max-w-[360px] -translate-x-full flex-col border-r border-edge bg-coal text-white shadow-2xl transition-transform duration-200 data-[open=true]:translate-x-0">
+        <div class="flex h-[64px] flex-none items-center justify-between border-b border-edge px-5">
+          <span class="display text-[22px]">RIS</span>
+          <button type="button" class="flex size-11 cursor-pointer items-center justify-center rounded-full border border-edge bg-transparent text-white" aria-label="Zatvorite meni" data-menu-close><Icon name="x" size={22} /></button>
+        </div>
+        <ul class="m-0 flex flex-1 list-none flex-col gap-1 overflow-y-auto p-3">
+          {nav.map(([label, href, key]) => (
+            <li><a href={href} aria-current={key === page ? 'page' : undefined} class="flex min-h-[52px] items-center justify-between rounded-xl px-4 text-[17px] font-semibold text-white no-underline active:bg-coal-2 aria-[current=page]:bg-coal-2 aria-[current=page]:text-blue-hi">{label}<Icon name="chevron-right" size={18} /></a></li>
+          ))}
+        </ul>
+        <div class="flex-none border-t border-edge p-4 text-sm text-mute"><Icon name="clock" size={16} class="mr-1.5 inline align-[-3px]" />{HOURS.text}</div>
+        <div class="grid flex-none grid-cols-2 gap-2 border-t border-edge p-4 pb-[calc(16px+env(safe-area-inset-bottom))]">
+          <a href={telHref} class="flex min-h-[52px] items-center justify-center gap-1.5 rounded-xl bg-blue text-[15px] font-bold text-white no-underline"><Icon name="phone" size={18} />Pozovite</a>
+          <a href={viberHref} class="flex min-h-[52px] items-center justify-center gap-1.5 rounded-xl bg-viber text-[15px] font-semibold text-white no-underline"><Icon name="chat" size={18} />Viber</a>
+        </div>
+      </nav>
+    </div>
+
+    {crumbs && (
+      <nav aria-label="Putanja" class="border-b border-edge bg-coal">
+        <div class="container-x"><ol class="m-0 flex list-none flex-wrap items-center gap-1 p-0 py-2.5 text-sm">
+          <li class="flex items-center"><a href={url('/')} class="flex min-h-[32px] items-center gap-1 font-semibold text-white no-underline hover:underline"><Icon name="chevron-left" size={16} />Početna</a></li>
+          {crumbs.map((c) => (
+            <li class="flex items-center gap-1 text-mute"><span aria-hidden="true">/</span>{c.href ? <a href={c.href} class="text-white no-underline hover:underline">{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+          ))}
+        </ol></div>
+      </nav>
+    )}
+
+    <main id="main"><slot /></main>
+
+    <footer class="border-t border-edge bg-coal">
+      <div class="container-x flex flex-col gap-6 py-10 text-sm text-mute">
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="flex items-start gap-3">
+            <img src={url('/logo.png')} alt="" width="56" height="56" class="size-14 rounded-full" loading="lazy" />
+            <div class="flex flex-col gap-1">
+              <b class="text-white">Auto servis RIS</b>
+              <span>Limarija, farbanje, poliranje automobila i farova, varenje plastike</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <a href={MAPS_URL} target="_blank" rel="noopener" class="flex items-start gap-2 text-silver no-underline hover:text-white"><Icon name="map" size={18} class="mt-0.5 flex-none text-blue-hi" />{ADDRESS_LINE}, {ADDRESS.area}</a>
+            <span class="flex items-start gap-2"><Icon name="clock" size={18} class="mt-0.5 flex-none text-blue-hi" />{HOURS.text}</span>
+            <a href={telHref} class="flex items-start gap-2 font-semibold text-white no-underline"><Icon name="phone" size={18} class="mt-0.5 flex-none text-blue-hi" />{PHONE_DISPLAY}</a>
+          </div>
+          <div class="flex gap-2 md:justify-end">
+            <a href={INSTAGRAM} target="_blank" rel="noopener" class="flex size-11 items-center justify-center rounded-full border border-edge text-silver hover:border-blue hover:text-white" aria-label="Instagram"><Icon name="instagram" size={20} /></a>
+            <a href={FACEBOOK} target="_blank" rel="noopener" class="flex size-11 items-center justify-center rounded-full border border-edge text-silver hover:border-blue hover:text-white" aria-label="Facebook"><Icon name="facebook" size={20} /></a>
+          </div>
+        </div>
+        <nav aria-label="Stranice" class="border-t border-edge pt-6">
+          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+            {[...nav, ['Privatnost', url('/privatnost/'), 'privacy'] as [string, string, Props['page']]].map(([label, href, key]) => (
+              <li><a href={href} aria-current={key === page ? 'page' : undefined} class="flex min-h-[40px] items-center rounded-full border border-edge bg-coal-2 px-3.5 text-[13px] font-semibold text-silver no-underline transition hover:border-blue hover:text-white aria-[current=page]:border-blue aria-[current=page]:text-white">{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="flex flex-col gap-1 border-t border-edge pt-6 md:flex-row md:justify-between">
+          {FIRM ? <span>{FIRM.name}, {FIRM.address}, MB {FIRM.mb}, PIB {FIRM.pib}</span> : <span>Auto servis RIS, {ADDRESS.place}</span>}
+          <span>Izrada sajta: NinexData</span>
+        </div>
+      </div>
+    </footer>
+
+    <nav aria-label="Brze akcije" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-edge bg-coal/95 px-3 pb-[calc(12px+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur md:hidden">
+      <a href={telHref} class="flex min-h-[52px] items-center justify-center gap-1.5 rounded-xl bg-blue text-[15px] font-bold text-white no-underline"><Icon name="phone" size={18} />Pozovite</a>
+      <a href={viberHref} class="flex min-h-[52px] items-center justify-center gap-1.5 rounded-xl bg-viber text-[15px] font-semibold text-white no-underline"><Icon name="chat" size={18} />Viber</a>
+      <a href={url('/kalkulator/')} class="flex min-h-[52px] items-center justify-center gap-1.5 rounded-xl border border-edge bg-coal-3 text-[15px] font-semibold text-white no-underline"><Icon name="calc" size={18} />Cena</a>
+    </nav>
+
+    <script define:vars={{ hours: HOURS }}>
+      // "Open now" badge, computed in Belgrade time so it is right for every visitor.
+      (function () {
+        var el = document.querySelector('[data-open-badge]');
+        if (!el) return;
+        var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Belgrade', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date());
+        var wd = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[parts.find(function (p) { return p.type === 'weekday'; }).value];
+        var h = Number(parts.find(function (p) { return p.type === 'hour'; }).value);
+        var open = hours.days.indexOf(wd) !== -1 && h >= hours.open && h < hours.close;
+        el.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:' + (open ? '#3ddc84' : '#ff5a4f') + '"></span>' + (open ? 'Sada radimo, do ' + hours.close + ' h' : 'Sada ne radimo');
+        el.hidden = false;
+      })();
+    </script>
+    <script>
+      // Mobile drawer: slides in from the left, closes on X, overlay tap, Esc or link tap.
+      const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+      const root = document.querySelector<HTMLElement>('[data-menu-root]');
+      const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+      const overlay = document.querySelector<HTMLElement>('[data-menu-overlay]');
+      const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+      let timer = 0;
+      function setMenu(open: boolean) {
+        if (!btn || !root || !panel || !overlay) return;
+        clearTimeout(timer);
+        btn.setAttribute('aria-expanded', String(open));
+        document.documentElement.style.overflow = open ? 'hidden' : '';
+        if (open) {
+          root.hidden = false;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            panel.dataset.open = overlay.dataset.open = 'true';
+            closeBtn?.focus();
+          }));
+        } else {
+          panel.dataset.open = overlay.dataset.open = 'false';
+          timer = window.setTimeout(() => (root.hidden = true), 200);
+          btn.focus();
+        }
+      }
+      btn?.addEventListener('click', () => setMenu(true));
+      closeBtn?.addEventListener('click', () => setMenu(false));
+      overlay?.addEventListener('click', () => setMenu(false));
+      panel?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root && !root.hidden) setMenu(false); });
+    </script>
+  </body>
+</html>
