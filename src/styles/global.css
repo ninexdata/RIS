@@ -32,6 +32,8 @@
   }
   body {
     @apply bg-night text-silver font-sans antialiased;
+    /* Decorations (spray mist, the gun near the edge) must never cause sideways scrolling on phones. */
+    overflow-x: clip;
   }
   h1, h2, h3 {
     @apply font-display text-white;

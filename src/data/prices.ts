@@ -89,13 +89,13 @@ export const SIZES = [
   { id: 'v', label: 'Veliki ili SUV', hint: 'Passat, Tucson, kombi', factor: 1.2 },
 ] as const;
 
-// Damage types a visitor can mark on a panel.
+// Damage types a visitor can mark on a panel. color = how the panel is painted on the car map.
 export const DAMAGES = [
-  { id: 'o', label: 'Ogrebotina samo u laku', short: 'Poliranje', hint: 'Ne zakači se noktom' },
-  { id: 'f', label: 'Oštećen lak ili boja', short: 'Farbanje', hint: 'Vidi se podloga ili lim' },
-  { id: 'u', label: 'Udubljenje', short: 'Limarija i farbanje', hint: 'Lim je ugnut' },
-  { id: 'p', label: 'Pukotina na plastici', short: 'Varenje i farbanje', hint: 'Samo plastični delovi', plasticOnly: true },
-  { id: 'z', label: 'Deo za zamenu', short: 'Farbanje novog dela', hint: 'Deo se plaća po računu' },
+  { id: 'f', label: 'Ogrebano do boje', short: 'Farbanje', hint: 'Vidi se podloga ili lim', color: '#0a94e0' },
+  { id: 'u', label: 'Udubljenje', short: 'Limarija i farbanje', hint: 'Lim je ugnut', color: '#ff8a1f' },
+  { id: 'o', label: 'Sitna ogrebotina', short: 'Poliranje', hint: 'Samo u laku, ne zakači se noktom', color: '#7fd4ff' },
+  { id: 'p', label: 'Napukla plastika', short: 'Varenje i farbanje', hint: 'Branici i retrovizori', color: '#b07cff', plasticOnly: true },
+  { id: 'z', label: 'Deo za zamenu', short: 'Farbanje novog dela', hint: 'Deo se plaća po računu', color: '#ff5a4f' },
 ] as const;
 
 // Panels on the car map. price = which CSV row is used for painting that panel.

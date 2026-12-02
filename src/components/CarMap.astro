@@ -1,25 +1,25 @@
 ---
 // Car seen from above, front at the top. Each panel is a button (data-panel).
 // The panels are plain rectangles clipped to the body outline, so the shapes stay simple.
-import { PANELS } from '../data/prices';
+import { PANELS, DAMAGES } from '../data/prices';
 interface Props { uid: string; class?: string; interactive?: boolean }
 const { uid, class: className, interactive = true } = Astro.props;
 
 const body = 'M62,22 Q120,8 178,22 Q206,30 209,72 L212,440 Q210,494 178,502 Q120,514 62,502 Q30,494 28,440 L31,72 Q34,30 62,22 Z';
-// x splits: left side 0..60, centre 60..180, right side 180..240
+// x splits: left side up to 70, centre 70..170, right side from 170
 const R: Record<string, [number, number, number, number]> = {
   bp: [0, 0, 240, 60],
-  ha: [60, 60, 120, 112],
-  bpl: [0, 60, 60, 120],
-  bpd: [180, 60, 60, 120],
-  vpl: [0, 180, 60, 108],
-  vpd: [180, 180, 60, 108],
-  vzl: [0, 288, 60, 96],
-  vzd: [180, 288, 60, 96],
-  kr: [60, 172, 120, 222],
-  bzl: [0, 384, 60, 78],
-  bzd: [180, 384, 60, 78],
-  ge: [60, 394, 120, 68],
+  ha: [70, 60, 100, 112],
+  bpl: [20, 60, 50, 120],
+  bpd: [170, 60, 50, 120],
+  vpl: [20, 180, 50, 108],
+  vpd: [170, 180, 50, 108],
+  vzl: [20, 288, 50, 96],
+  vzd: [170, 288, 50, 96],
+  kr: [70, 172, 100, 222],
+  bzl: [20, 384, 50, 78],
+  bzd: [170, 384, 50, 78],
+  ge: [70, 394, 100, 68],
   bz: [0, 462, 240, 60],
 };
 const labels = Object.fromEntries(PANELS.map((p) => [p.id, p.label]));
@@ -30,7 +30,7 @@ const tag = interactive ? { role: 'button', tabindex: '0' } : {};
     <clipPath id={`cm-body-${uid}`}><path d={body} /></clipPath>
   </defs>
   <!-- wheels peeking out under the body -->
-  <g fill="#05070a">
+  <g fill="#05070a" pointer-events="none">
     <rect x="20" y="92" width="16" height="56" rx="6" />
     <rect x="204" y="92" width="16" height="56" rx="6" />
     <rect x="20" y="388" width="16" height="56" rx="6" />
@@ -46,14 +46,14 @@ const tag = interactive ? { role: 'button', tabindex: '0' } : {};
   <path d={body} fill="none" stroke="#3b4652" stroke-width="2" pointer-events="none" />
   <g stroke="#07090c" stroke-width="2.2" pointer-events="none" fill="none">
     <path d="M30,60 Q120,48 210,60" />
-    <path d="M60,60 L60,462 M180,60 L180,462" />
-    <path d="M28,180 L60,180 M180,180 L212,180 M28,288 L60,288 M180,288 L212,288 M28,384 L60,384 M180,384 L212,384" />
-    <path d="M60,172 L180,172 M60,394 L180,394" />
+    <path d="M70,60 L70,462 M170,60 L170,462" />
+    <path d="M28,180 L70,180 M170,180 L212,180 M28,288 L70,288 M170,288 L212,288 M28,384 L70,384 M170,384 L212,384" />
+    <path d="M70,172 L170,172 M70,394 L170,394" />
     <path d="M30,462 Q120,474 210,462" />
   </g>
   <!-- glass, not clickable -->
-  <path d="M66,176 Q120,166 174,176 L166,222 Q120,214 74,222 Z" fill="url(#g-glass)" stroke="#07090c" stroke-width="1.5" pointer-events="none" />
-  <path d="M74,352 Q120,358 166,352 L172,390 Q120,398 68,390 Z" fill="url(#g-glass)" stroke="#07090c" stroke-width="1.5" pointer-events="none" />
+  <path d="M74,176 Q120,168 166,176 L160,222 Q120,215 80,222 Z" fill="url(#g-glass)" stroke="#07090c" stroke-width="1.5" pointer-events="none" />
+  <path d="M80,352 Q120,357 160,352 L166,390 Q120,397 74,390 Z" fill="url(#g-glass)" stroke="#07090c" stroke-width="1.5" pointer-events="none" />
   <!-- lights -->
   <path d="M46,30 Q60,24 78,22 L76,34 Q60,36 44,42 Z M194,30 Q180,24 162,22 L164,34 Q180,36 196,42 Z" fill="#dff3ff" pointer-events="none" />
   <path d="M42,494 L70,500 L70,508 L48,504 Z M198,494 L170,500 L170,508 L192,504 Z" fill="#ff5a4f" pointer-events="none" />
@@ -63,6 +63,7 @@ const tag = interactive ? { role: 'button', tabindex: '0' } : {};
   <text x="120" y="-8" text-anchor="middle" class="cm-dir" pointer-events="none">▲ NAPRED</text>
 </svg>
 
+<style is:inline set:html={DAMAGES.map((d) => `.cm-panel[data-dmg="${d.id}"]{fill:${d.color} !important}`).join('')} />
 <style>
   .cm-panel {
     fill: #2a3540;
@@ -72,10 +73,8 @@ const tag = interactive ? { role: 'button', tabindex: '0' } : {};
     transition: fill 0.2s;
     outline: none;
   }
-  .cm-panel:hover { fill: #36495a; }
-  .cm-panel:focus-visible { fill: #36495a; stroke: #35b4ff; stroke-width: 3; }
-  .cm-panel[data-dmg] { fill: url(#g-paint); }
-  .cm-panel[data-dmg="o"] { fill: #2f7fae; }
+  .cm-panel:hover { filter: brightness(1.25); }
+  .cm-panel:focus-visible { stroke: #35b4ff; stroke-width: 3; }
   .cm-panel[data-active] { stroke: #fff; stroke-width: 3; }
   .cm-dir { font: 700 10px var(--font-sans); letter-spacing: 0.2em; fill: #5f6b77; }
 </style>
