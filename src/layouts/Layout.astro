@@ -39,6 +39,7 @@ const jsonLd = {
   address: { '@type': 'PostalAddress', streetAddress: ADDRESS.street, addressLocality: ADDRESS.place, postalCode: ADDRESS.postal, addressRegion: 'Beograd', addressCountry: 'RS' },
   areaServed: ['Lazarevac', 'Vrbovno', 'Obrenovac', 'Lajkovac', 'Beograd'].map((name) => ({ '@type': 'Place', name })),
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: HOURS.days.map((d) => dayNames[d]), opens: `${String(HOURS.open).padStart(2, '0')}:00`, closes: `${HOURS.close}:00` }],
+  founder: { '@type': 'Person', name: FIRM.owner },
   sameAs: [INSTAGRAM, FACEBOOK],
 };
 const breadcrumbLd = crumbs && {
@@ -95,7 +96,7 @@ const nav: [string, string, Props['page'] | ''][] = [
     <header class="sticky top-0 z-40 border-b border-edge/70 bg-night/85 backdrop-blur-md">
       <div class="container-x flex h-[64px] items-center justify-between gap-3">
         <a href={url('/')} class="flex items-center gap-2.5 text-white no-underline" aria-label="Auto servis RIS, početna">
-          <img src={url('/logo.png')} alt="" width="44" height="44" class="size-11 rounded-full ring-1 ring-edge" />
+          <img src={url('/logo-mark.svg')} alt="" width="44" height="44" class="size-11 rounded-full ring-1 ring-edge" />
           <span class="flex flex-col leading-none">
             <span class="display text-[22px] tracking-tight">RIS</span>
             <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-mute">auto servis</span>
@@ -155,10 +156,11 @@ const nav: [string, string, Props['page'] | ''][] = [
       <div class="container-x flex flex-col gap-6 py-10 text-sm text-mute">
         <div class="grid gap-6 md:grid-cols-3">
           <div class="flex items-start gap-3">
-            <img src={url('/logo.png')} alt="" width="56" height="56" class="size-14 rounded-full" loading="lazy" />
+            <img src={url('/logo.svg')} alt="Logo Auto servis RIS" width="88" height="88" class="size-22 flex-none rounded-full" loading="lazy" />
             <div class="flex flex-col gap-1">
               <b class="text-white">Auto servis RIS</b>
-              <span>Limarija, farbanje, poliranje automobila i farova, varenje plastike</span>
+              <span>Limarija, farbanje, poliranje automobila i farova, varenje plastike i šlep služba</span>
+              <span>Vlasnik: {FIRM.owner}</span>
             </div>
           </div>
           <div class="flex flex-col gap-1.5">
@@ -179,7 +181,7 @@ const nav: [string, string, Props['page'] | ''][] = [
           </ul>
         </nav>
         <div class="flex flex-col gap-1 border-t border-edge pt-6 md:flex-row md:justify-between">
-          {FIRM ? <span>{FIRM.name}, {FIRM.address}, MB {FIRM.mb}, PIB {FIRM.pib}</span> : <span>Auto servis RIS, {ADDRESS.place}</span>}
+          <span>{FIRM.name}, {FIRM.owner}, {ADDRESS_LINE}{FIRM.mb ? `, MB ${FIRM.mb}` : ''}{FIRM.pib ? `, PIB ${FIRM.pib}` : ''}</span>
           <span>Izrada sajta: NinexData</span>
         </div>
       </div>

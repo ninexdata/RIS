@@ -25,6 +25,7 @@ const categoryNames: Record<string, string> = {
   farovi: 'Farovi',
   plastika: 'Varenje plastike',
   limarija: 'Limarija',
+  slep: 'Šlep',
 };
 
 const COLUMNS = ['kategorija', 'id', 'naziv', 'od', 'do', 'ulazi'];
@@ -74,7 +75,7 @@ export const service = (id: string) => {
 export const formatRsd = (n: number) => `${Math.round(n).toLocaleString('sr-RS').replace(/,/g, '.')} RSD`;
 
 export function priceText(s: Service) {
-  if (s.min === null) return 'po slici ili pregledu';
+  if (s.min === null) return s.cat === 'slep' ? 'po dogovoru' : 'po slici ili pregledu';
   if (s.max === null) return `od ${formatRsd(s.min)}`;
   return `${s.min.toLocaleString('sr-RS').replace(/,/g, '.')} do ${formatRsd(s.max)}`;
 }

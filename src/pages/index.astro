@@ -7,8 +7,9 @@ import PaintStages from '../components/PaintStages.astro';
 import HeadlightSlider from '../components/HeadlightSlider.astro';
 import RetroRoad from '../components/RetroRoad.astro';
 import CarMap from '../components/CarMap.astro';
+import TowScene from '../components/TowScene.astro';
 import { service, priceText, formatRsd } from '../data/prices';
-import { telHref, viberHref, PHONE_DISPLAY, ADDRESS, ADDRESS_LINE, HOURS, MAPS_URL, PHOTOS } from '../data/site';
+import { telHref, viberHref, PHONE_DISPLAY, ADDRESS, ADDRESS_LINE, HOURS, MAPS_URL, PHOTOS, EXPERIENCE } from '../data/site';
 import { url } from '../scripts/url';
 
 const farbanje = service('farb-element');
@@ -19,7 +20,7 @@ const services = [
   { icon: 'sun', title: 'Poliranje automobila', text: 'Mašinsko poliranje koje vraća sjaj laku i uklanja sitne ogrebotine i tragove pranja.', price: priceText(service('pol-1')), href: url('/cenovnik/#poliranje') },
   { icon: 'car', title: 'Poliranje farova', text: 'Mutni i požuteli farovi ponovo postaju providni, a noću bolje vidite put.', price: `par ${formatRsd(farovi.min!)}`, href: url('/cenovnik/#farovi') },
   { icon: 'drop', title: 'Varenje plastike', text: 'Napukao branik, polomljen nosač ili maska: spajamo plastiku umesto da kupujete nov deo.', price: 'cena po slici', href: url('/cenovnik/#plastika') },
-  { icon: 'shield', title: 'Savet oko štete', text: 'Posle udesa Vam objasnimo kako da prijavite štetu osiguranju i na šta da obratite pažnju.', price: 'pitajte nas', href: url('/posle-udesa/') },
+  { icon: 'truck', title: 'Šlep služba', text: 'Ako auto posle udesa ili kvara ne može da se vozi, dolazimo po njega i vozimo ga u radionicu.', price: 'cena po dogovoru', href: url('/#slep') },
 ] as const;
 
 const faq = [
@@ -27,6 +28,7 @@ const faq = [
   ['Da li radite štete preko osiguranja?', 'Papire oko štete ne vodimo, ali Vam rado savetujemo kako da prijavite štetu i šta da proverite pre nego što potpišete zapisnik. Popravku zatim radimo kod nas.'],
   ['Da li će se videti razlika u boji?', 'Boju pravimo po kodu Vašeg vozila, a kada je potrebno, utapamo je u susedni deo. Farbano mesto proveravamo na dnevnom svetlu pre nego što Vam predamo auto.'],
   ['Koliko traje popravka?', 'Zavisi od oštećenja i od toga da li čekamo neki deo. Rok Vam kažemo pri proceni, pre nego što počnemo, da biste mogli da se organizujete.'],
+  ['Da li imate šlep?', 'Imamo. Ako auto ne može da se vozi, pozovite nas i dogovorićemo kada dolazimo po njega. Cena zavisi od udaljenosti i kažemo je telefonom, pre nego što krenemo.'],
   ['Šta ako je potreban nov deo?', 'Kažemo Vam koji deo treba i otprilike koliko košta, pre nego što se odlučite. Gde god to ima smisla, predložimo popravku postojećeg dela, jer je obično jeftinija.'],
 ];
 
@@ -39,8 +41,8 @@ const faqLd = {
 <Layout
   page="home"
   intro
-  title="Auto limar i farbanje Lazarevac, Vrbovno | Auto servis RIS"
-  description="Auto limarija i farbanje u Vrbovnu kod Lazarevca. Ispravljanje udubljenja, farbanje delova i celog auta, poliranje automobila i farova, varenje plastike. Procena sa slike na Viber."
+  title="Auto limar, farbanje i šlep Lazarevac, Vrbovno | Auto servis RIS"
+  description="Auto limarija i farbanje u Vrbovnu kod Lazarevca, preko 15 godina iskustva. Udubljenja, farbanje delova i celog auta, poliranje automobila i farova, varenje plastike i šlep služba."
   schema={[faqLd]}
 >
   <!-- HERO -->
@@ -53,7 +55,7 @@ const faqLd = {
       <div class="flex flex-col gap-5">
         <p class="eyebrow m-0">Auto limarija i farbanje, Vrbovno kod Lazarevca</p>
         <h1 class="display m-0 text-[40px] leading-[0.98] md:text-[62px]">Udarac na autu?<br /><span class="text-blue-hi">Vratićemo ga u red.</span></h1>
-        <p class="m-0 max-w-[52ch] text-[17px] leading-relaxed text-silver md:text-lg">Pošaljite nam sliku oštećenja na Viber i dobićete okvirnu cenu pre nego što dođete. Ispravljamo udubljenja, farbamo, poliramo automobile i farove i varimo plastiku.</p>
+        <p class="m-0 max-w-[52ch] text-[17px] leading-relaxed text-silver md:text-lg">Pošaljite nam sliku oštećenja na Viber i dobićete okvirnu cenu pre nego što dođete. Ispravljamo udubljenja, farbamo, poliramo automobile i farove i varimo plastiku. Ako auto ne može da se vozi, dolazimo šlepom.</p>
         <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
           <a href={telHref} class="btn-blue"><Icon name="phone" />Pozovite {PHONE_DISPLAY}</a>
           <a href={viberHref} class="btn-viber"><Icon name="camera" />Pošaljite sliku na Viber</a>
@@ -67,10 +69,10 @@ const faqLd = {
     <div class="container-x relative pb-8">
       <ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 md:grid-cols-4">
         {[
+          ['wrench', `Preko ${EXPERIENCE} godina`, 'iskustva u limariji i farbanju'],
           ['camera', 'Procena sa slike', 'Okvirnu cenu znate pre dolaska'],
-          ['check', 'Cena pre početka', 'Ništa ne radimo bez Vašeg odobrenja'],
+          ['truck', 'Šlep služba', 'Dolazimo po auto koji ne može da se vozi'],
           ['shield', 'Savet oko štete', 'Kako da prijavite štetu osiguranju'],
-          ['clock', 'Pon do sub', '9 do 17 h, u Vrbovnu'],
         ].map(([icon, t, d]) => (
           <li class="flex items-center gap-3 rounded-2xl border border-edge bg-coal/80 px-3.5 py-3 md:items-start">
             <span class="flex size-9 flex-none items-center justify-center rounded-xl bg-blue/15 text-blue-hi"><Icon name={icon as any} size={18} /></span>
@@ -100,6 +102,8 @@ const faqLd = {
       ))}
     </ul>
   </section>
+
+  <TowScene />
 
   <!-- CALCULATOR TEASER -->
   <section class="border-y border-edge bg-coal">

@@ -24,7 +24,12 @@ function frame() {
   const vh = window.innerHeight;
   document.querySelectorAll<HTMLElement>('[data-scroll]').forEach((el) => {
     let p = 1;
-    if (!reduced) {
+    if (!reduced && el.dataset.scroll === 'sticky') {
+      // Tall section with a sticky inner stage: 0 when the section reaches the header, 1 when it ends.
+      const r = el.getBoundingClientRect();
+      const head = Number(el.dataset.offset ?? 64);
+      p = clamp((head - r.top) / Math.max(1, r.height - (vh - head)));
+    } else if (!reduced) {
       const top = el.getBoundingClientRect().top;
       const start = Number(el.dataset.start ?? 0.95) * vh;
       const end = Number(el.dataset.end ?? 0.4) * vh;

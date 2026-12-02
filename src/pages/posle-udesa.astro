@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import { telHref, viberHref } from '../data/site';
+import { telHref, viberHref, PHONE_DISPLAY } from '../data/site';
 
 const steps = [
   { tag: 'ODMAH', tone: 'warn', title: 'Zaustavite se i obezbedite mesto nezgode', items: [
@@ -50,10 +50,11 @@ const sources = [
       <p class="eyebrow m-0">Posle udesa</p>
       <h1 class="display m-0 text-[32px] leading-[1.02] md:text-[50px]">Imali ste udes? Polako, korak po korak.</h1>
       <p class="m-0 max-w-[62ch] leading-relaxed text-mute">Prvo bezbednost, pa papiri, pa popravka. Ispod su koraci redom kojim ih radite.</p>
-      <div class="grid grid-cols-3 gap-2 sm:max-w-[520px]">
+      <div class="grid grid-cols-2 gap-2 sm:max-w-[680px] sm:grid-cols-4">
         <a href="tel:194" class="flex min-h-[64px] flex-col items-center justify-center rounded-2xl bg-warn text-white no-underline"><b class="display text-2xl leading-none">194</b><span class="text-xs font-semibold">Hitna pomoć</span></a>
         <a href="tel:192" class="flex min-h-[64px] flex-col items-center justify-center rounded-2xl bg-blue text-white no-underline"><b class="display text-2xl leading-none">192</b><span class="text-xs font-semibold">Policija</span></a>
         <a href="tel:1987" class="flex min-h-[64px] flex-col items-center justify-center rounded-2xl border border-edge bg-coal-2 text-white no-underline"><b class="display text-2xl leading-none">1987</b><span class="text-xs font-semibold">Pomoć na putu</span></a>
+        <a href={telHref} class="flex min-h-[64px] flex-col items-center justify-center rounded-2xl border border-blue bg-blue/15 text-white no-underline"><b class="display text-xl leading-none">Šlep</b><span class="text-xs font-semibold">RIS, {PHONE_DISPLAY}</span></a>
       </div>
     </div>
   </section>
@@ -75,9 +76,9 @@ const sources = [
       <div class="card flex flex-col gap-3 p-5">
         <span class="flex size-11 items-center justify-center rounded-2xl bg-blue/15 text-blue-hi"><Icon name="shield" /></span>
         <h2 class="m-0 text-lg font-extrabold italic">Kako možemo da pomognemo</h2>
-        <p class="m-0 text-sm leading-relaxed text-mute">Papire oko štete ne vodimo, ali Vam rado objasnimo kako da prijavite štetu i na šta da obratite pažnju u zapisniku. Kada osiguranje pregleda auto, popravku radimo kod nas.</p>
+        <p class="m-0 text-sm leading-relaxed text-mute">Ako auto ne može da se vozi, dolazimo šlepom i vozimo ga u našu radionicu. Papire oko štete ne vodimo, ali Vam rado objasnimo kako da prijavite štetu i na šta da obratite pažnju u zapisniku. Kada osiguranje pregleda auto, popravku radimo kod nas.</p>
         <a href={viberHref} class="btn-viber"><Icon name="camera" />Pošaljite sliku oštećenja</a>
-        <a href={telHref} class="btn-blue"><Icon name="phone" />Pozovite nas</a>
+        <a href={telHref} class="btn-blue"><Icon name="truck" />Pozovite šlep</a>
       </div>
       <div class="card p-5 text-sm leading-relaxed text-mute">
         <b class="text-white">Izvori</b>

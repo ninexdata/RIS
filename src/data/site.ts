@@ -29,6 +29,8 @@ export const FACEBOOK = 'https://www.facebook.com/autoservisris/';
 // Example: { before: '/radovi/branik-pre.jpg', after: '/radovi/branik-posle.jpg', label: 'Prednji branik, varenje i farbanje' }
 export const PHOTOS: { before: string; after: string; label: string }[] = [];
 
-// Business details shown in the footer once confirmed. null = hidden.
-// Example: { name: 'Auto servis RIS, Ime Prezime PR', address: '...', mb: '...', pib: '...' }
-export const FIRM: { name: string; address: string; mb: string; pib: string } | null = null;
+// Shown in the footer and the privacy policy. mb and pib appear only when filled in.
+export const FIRM: { name: string; owner: string; mb?: string; pib?: string } = { name: 'Auto servis RIS', owner: 'Igor Petreski' };
+
+// Years of experience, shown on the home page.
+export const EXPERIENCE = 15;

@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { FIRM, PHONE_DISPLAY } from '../data/site';
-const owner = FIRM ? `${FIRM.name}, ${FIRM.address}, MB ${FIRM.mb}, PIB ${FIRM.pib}` : 'Auto servis RIS, Vrbovno';
+import { FIRM, PHONE_DISPLAY, ADDRESS_LINE } from '../data/site';
+const owner = `${FIRM.name}, ${FIRM.owner}, ${ADDRESS_LINE}${FIRM.mb ? `, MB ${FIRM.mb}` : ''}${FIRM.pib ? `, PIB ${FIRM.pib}` : ''}`;
 ---
 <Layout page="privacy" title="Politika privatnosti | Auto servis RIS" description="Kako Auto servis RIS postupa sa podacima: sajt ne koristi kolačiće ni analitiku, a podatke dobijamo samo kada nas sami kontaktirate." crumbs={[{ label: 'Privatnost' }]}>
   <article class="container-x flex max-w-3xl flex-col gap-5 py-10 leading-relaxed text-mute">
