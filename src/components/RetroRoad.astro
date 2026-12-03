@@ -4,7 +4,7 @@
 import Wheel from './Wheel.astro';
 import { ADDRESS } from '../data/site';
 ---
-<div class="road" data-road data-scroll data-start="1" data-end="0.25" aria-hidden="true">
+<div class="road" data-road data-scroll data-start="1" data-end="0.12" aria-hidden="true">
   <div class="road-sign">
     <span class="road-sign-board"><b>RIS</b><small>{ADDRESS.place}</small></span>
     <span class="road-sign-pole"></span>
@@ -42,10 +42,10 @@ import { ADDRESS } from '../data/site';
 </div>
 
 <style>
-  .road { position: relative; height: 150px; overflow: hidden; --p: 0; }
+  .road { position: relative; height: 170px; overflow: hidden; --p: 0; }
   .road::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(#1a2028, #12171d); border-top: 1px solid #2a333d; }
   .road-line { position: absolute; left: 0; right: 0; bottom: 16px; height: 3px; background: repeating-linear-gradient(90deg, #d0d4d9 0 34px, transparent 34px 70px); opacity: 0.35; }
-  .road-car { position: absolute; bottom: 18px; left: 0; width: clamp(170px, 26vw, 260px); transform: translateX(-110%); will-change: transform; }
+  .road-car { position: absolute; bottom: 18px; left: 0; width: clamp(190px, 46vw, 280px); transform: translateX(-110%); will-change: transform; }
   .road-car-svg { display: block; width: 100%; animation: float 0.35s ease-in-out infinite; animation-play-state: paused; }
   .road[data-moving] .road-car-svg { animation-play-state: running; }
   .road-smoke { position: absolute; right: 96%; bottom: 0; width: 140px; height: 70px; pointer-events: none; }
@@ -73,7 +73,7 @@ import { ADDRESS } from '../data/site';
       // drive from outside the left edge and stop just before the sign
       const cw = car.offsetWidth;
       const endX = sign.offsetLeft - cw - 12;
-      const e = 1 - Math.pow(1 - p, 2);
+      const e = p < 0.85 ? p / 0.85 * 0.92 : 0.92 + (1 - Math.pow(1 - (p - 0.85) / 0.15, 2)) * 0.08; // steady drive, soft stop
       car.style.transform = `translateX(${(-cw + (endX + cw) * e).toFixed(1)}px)`;
       // wheel angle follows the distance travelled
       const deg = p * 1800;

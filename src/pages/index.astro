@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import SideCar from '../components/SideCar.astro';
+import HeroStage from '../components/HeroStage.astro';
 import SprayTitle from '../components/SprayTitle.astro';
 import PaintStages from '../components/PaintStages.astro';
-import HeadlightSlider from '../components/HeadlightSlider.astro';
+import HeadlightPolish from '../components/HeadlightPolish.astro';
 import RetroRoad from '../components/RetroRoad.astro';
 import CarMap from '../components/CarMap.astro';
 import TowScene from '../components/TowScene.astro';
@@ -15,21 +15,21 @@ import { url } from '../scripts/url';
 const farbanje = service('farb-element');
 const farovi = service('far-pol');
 const services = [
-  { icon: 'wrench', title: 'Limarija', text: 'Ispravljamo udubljenja, menjamo i uklapamo delove karoserije posle manjih i većih oštećenja.', price: 'cena po slici ili pregledu', href: url('/kalkulator/') },
-  { icon: 'spray', title: 'Farbanje', text: 'Farbamo jedan deo ili ceo automobil, boju pravimo po kodu vozila i utapamo je u susedne delove.', price: `jedan deo ${priceText(farbanje)}`, href: url('/kalkulator/') },
-  { icon: 'sun', title: 'Poliranje automobila', text: 'Mašinsko poliranje koje vraća sjaj laku i uklanja sitne ogrebotine i tragove pranja.', price: priceText(service('pol-1')), href: url('/cenovnik/#poliranje') },
-  { icon: 'car', title: 'Poliranje farova', text: 'Mutni i požuteli farovi ponovo postaju providni, a noću bolje vidite put.', price: `par ${formatRsd(farovi.min!)}`, href: url('/cenovnik/#farovi') },
-  { icon: 'drop', title: 'Varenje plastike', text: 'Napukao branik, polomljen nosač ili maska: spajamo plastiku umesto da kupujete nov deo.', price: 'cena po slici', href: url('/cenovnik/#plastika') },
-  { icon: 'truck', title: 'Šlep služba', text: 'Ako auto posle udesa ili kvara ne može da se vozi, dolazimo po njega i vozimo ga u radionicu.', price: 'cena po dogovoru', href: url('/#slep') },
+  { icon: 'wrench', title: 'Limarija', text: 'Ispravljamo udubljenja, menjamo oštećene delove karoserije i uklapamo ih tako da se ne vidi gde je bio udarac.', price: 'cena po slici ili posle pregleda', href: url('/kalkulator/') },
+  { icon: 'spray', title: 'Farbanje', text: 'Farbamo jedan deo ili ceo automobil. Boju mešamo po fabričkom kodu vozila i utapamo je u susedne delove.', price: `jedan deo, ${priceText(farbanje)}`, href: url('/kalkulator/') },
+  { icon: 'sun', title: 'Poliranje automobila', text: 'Mašinskim poliranjem vraćamo sjaj laku i uklanjamo sitne ogrebotine i tragove pranja.', price: priceText(service('pol-1')), href: url('/cenovnik/#poliranje') },
+  { icon: 'car', title: 'Poliranje farova', text: 'Požuteli i mutni farovi ponovo postaju providni, pa noću bolje vidite put.', price: `par farova, ${formatRsd(farovi.min!)}`, href: url('/cenovnik/#farovi') },
+  { icon: 'drop', title: 'Varenje plastike', text: 'Napukao branik, polomljen nosač ili maska? Spajamo plastiku, pa ne morate da kupujete nov deo.', price: 'cena po slici', href: url('/cenovnik/#plastika') },
+  { icon: 'truck', title: 'Šlep služba', text: 'Ako posle udesa ili kvara auto ne može da se vozi, dolazimo po njega i prevozimo ga u radionicu.', price: 'cena po dogovoru', href: url('/#slep') },
 ] as const;
 
 const faq = [
-  ['Kako da dobijem procenu bez dolaska?', 'Pošaljite nam na Viber dve do tri slike: jednu na kojoj se vidi cela strana automobila i jednu izbliza, na kojoj se vidi oštećenje. Napišite i marku i model, pa ćemo Vam javiti okvirnu cenu. Tačnu cenu kažemo kada vidimo auto uživo.'],
-  ['Da li radite štete preko osiguranja?', 'Papire oko štete ne vodimo, ali Vam rado savetujemo kako da prijavite štetu i šta da proverite pre nego što potpišete zapisnik. Popravku zatim radimo kod nas.'],
-  ['Da li će se videti razlika u boji?', 'Boju pravimo po kodu Vašeg vozila, a kada je potrebno, utapamo je u susedni deo. Farbano mesto proveravamo na dnevnom svetlu pre nego što Vam predamo auto.'],
-  ['Koliko traje popravka?', 'Zavisi od oštećenja i od toga da li čekamo neki deo. Rok Vam kažemo pri proceni, pre nego što počnemo, da biste mogli da se organizujete.'],
-  ['Da li imate šlep?', 'Imamo. Ako auto ne može da se vozi, pozovite nas i dogovorićemo kada dolazimo po njega. Cena zavisi od udaljenosti i kažemo je telefonom, pre nego što krenemo.'],
-  ['Šta ako je potreban nov deo?', 'Kažemo Vam koji deo treba i otprilike koliko košta, pre nego što se odlučite. Gde god to ima smisla, predložimo popravku postojećeg dela, jer je obično jeftinija.'],
+  ['Kako da dobijem procenu bez dolaska?', 'Pošaljite nam na Viber dve do tri slike: jednu na kojoj se vidi cela strana automobila i jednu izbliza, na kojoj se vidi oštećenje. Napišite i marku i model, a mi ćemo Vam javiti okvirnu cenu. Tačnu cenu dajemo kada vidimo auto uživo.'],
+  ['Da li radite štete preko osiguranja?', 'Papire oko štete ne vodimo, ali ćemo Vam rado objasniti kako da prijavite štetu i šta da proverite pre nego što potpišete zapisnik. Popravku zatim radimo kod nas.'],
+  ['Da li će se videti razlika u boji?', 'Boju mešamo po fabričkom kodu Vašeg vozila, a kada je potrebno, utapamo je u susedni deo. Farbano mesto proveravamo na dnevnom svetlu pre nego što Vam predamo auto.'],
+  ['Koliko traje popravka?', 'To zavisi od oštećenja i od toga da li čekamo neki deo. Rok Vam kažemo pri proceni, pre početka rada, da biste mogli da se organizujete.'],
+  ['Da li imate šlep?', 'Imamo. Ako auto ne može da se vozi, pozovite nas, pa ćemo se dogovoriti kada dolazimo po njega. Cena zavisi od udaljenosti i kažemo je telefonom, pre polaska.'],
+  ['Šta ako je potreban nov deo?', 'Reći ćemo Vam koji deo treba i otprilike koliko košta, pre nego što se odlučite. Gde god to ima smisla, predložićemo popravku postojećeg dela, jer je obično jeftinija.'],
 ];
 
 const faqLd = {
@@ -40,45 +40,33 @@ const faqLd = {
 ---
 <Layout
   page="home"
-  intro
   title="Auto limar, farbanje i šlep Lazarevac, Vrbovno | Auto servis RIS"
   description="Auto limarija i farbanje u Vrbovnu kod Lazarevca, preko 15 godina iskustva. Udubljenja, farbanje delova i celog auta, poliranje automobila i farova, varenje plastike i šlep služba."
   schema={[faqLd]}
 >
   <!-- HERO -->
-  <section class="metal relative overflow-hidden">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="display">RIS</span>
-      <i></i><i></i><i></i>
-    </div>
-    <div class="container-x relative grid items-center gap-6 pb-10 pt-8 md:grid-cols-[1.05fr_1fr] md:gap-10 md:pb-16 md:pt-16">
-      <div class="flex flex-col gap-5">
+  <section class="hero relative overflow-hidden">
+    <div class="hero-bg" aria-hidden="true"><span class="display">RIS</span><i class="hero-beam"></i><i class="hero-floor"></i></div>
+    <div class="hero-grid container-x relative pb-8 pt-6 md:pb-14 md:pt-14">
+      <div class="hg-head flex flex-col gap-4">
         <p class="eyebrow m-0">Auto limarija i farbanje, Vrbovno kod Lazarevca</p>
-        <h1 class="display m-0 text-[40px] leading-[0.98] md:text-[62px]">Udarac na autu?<br /><span class="text-blue-hi">Vratićemo ga u red.</span></h1>
-        <p class="m-0 max-w-[52ch] text-[17px] leading-relaxed text-silver md:text-lg">Pošaljite nam sliku oštećenja na Viber i dobićete okvirnu cenu pre nego što dođete. Ispravljamo udubljenja, farbamo, poliramo automobile i farove i varimo plastiku. Ako auto ne može da se vozi, dolazimo šlepom.</p>
+        <h1 class="display m-0 text-[40px] leading-[0.95] md:text-[64px]">Udarac se popravlja.<br /><span class="hero-grad">Trag ne ostaje.</span></h1>
+      </div>
+      <div class="hg-car"><HeroStage /></div>
+      <div class="hg-body flex flex-col gap-5">
+        <p class="m-0 max-w-[48ch] text-[17px] leading-relaxed text-silver md:text-lg">Limarija, farbanje, poliranje i varenje plastike. Pošaljite nam sliku oštećenja na Viber i okvirnu cenu ćete znati pre nego što dođete.</p>
         <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
           <a href={telHref} class="btn-blue"><Icon name="phone" />Pozovite {PHONE_DISPLAY}</a>
           <a href={viberHref} class="btn-viber"><Icon name="camera" />Pošaljite sliku na Viber</a>
-          <a href={url('/kalkulator/')} class="btn-ghost"><Icon name="calc" />Izračunajte cenu</a>
         </div>
       </div>
-      <div class="hero-car">
-        <SideCar uid="hero" shine class="w-full" />
-      </div>
     </div>
-    <div class="container-x relative pb-8">
-      <ul class="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 md:grid-cols-4">
-        {[
-          ['wrench', `Preko ${EXPERIENCE} godina`, 'iskustva u limariji i farbanju'],
-          ['camera', 'Procena sa slike', 'Okvirnu cenu znate pre dolaska'],
-          ['truck', 'Šlep služba', 'Dolazimo po auto koji ne može da se vozi'],
-          ['shield', 'Savet oko štete', 'Kako da prijavite štetu osiguranju'],
-        ].map(([icon, t, d]) => (
-          <li class="flex items-center gap-3 rounded-2xl border border-edge bg-coal/80 px-3.5 py-3 md:items-start">
-            <span class="flex size-9 flex-none items-center justify-center rounded-xl bg-blue/15 text-blue-hi"><Icon name={icon as any} size={18} /></span>
-            <span class="flex flex-col"><b class="text-[15px] text-white">{t}</b><span class="text-[13px] leading-snug text-mute">{d}</span></span>
-          </li>
-        ))}
+    <div class="container-x relative pb-10">
+      <ul class="m-0 grid list-none grid-cols-2 gap-px overflow-hidden rounded-2xl border border-edge bg-edge p-0 md:grid-cols-4">
+        <li class="stat"><b class="display"><span data-count={EXPERIENCE}>{EXPERIENCE}</span>+</b><span>godina iskustva u limariji i farbanju</span></li>
+        <li class="stat"><b class="display">Šlep</b><span>dolazimo po auto koji ne može da se vozi</span></li>
+        <li class="stat"><b class="display">Viber</b><span>okvirna cena na osnovu slike oštećenja</span></li>
+        <li class="stat"><b class="display">9 do 17 h</b><span>od ponedeljka do subote</span></li>
       </ul>
     </div>
   </section>
@@ -110,8 +98,8 @@ const faqLd = {
     <div class="container-x grid items-center gap-8 py-12 md:grid-cols-[1fr_300px] md:py-16">
       <div class="flex flex-col gap-4">
         <p class="eyebrow m-0">Kalkulator</p>
-        <h2 class="h2 m-0">Dodirnite oštećeni deo i odmah vidite okvirnu cenu</h2>
-        <p class="m-0 max-w-[56ch] leading-relaxed text-mute">Označite delove na autu, izaberite šta je oštećeno i veličinu vozila. Procenu zatim pošaljete na Viber zajedno sa slikama, pa za kratko vreme znate na čemu ste.</p>
+        <h2 class="h2 m-0">Označite oštećenja i odmah vidite okvirnu cenu</h2>
+        <p class="m-0 max-w-[56ch] leading-relaxed text-mute">Izaberite vrstu oštećenja, dodirnite delove na autu i izaberite veličinu vozila. Procenu zatim pošaljite na Viber, zajedno sa slikama, i brzo ćete dobiti odgovor.</p>
         <a href={url('/kalkulator/')} class="btn-blue self-start"><Icon name="calc" />Otvorite kalkulator</a>
       </div>
       <a href={url('/kalkulator/')} class="teaser mx-auto block w-[170px] md:w-[240px]" aria-label="Otvorite kalkulator">
@@ -123,18 +111,18 @@ const faqLd = {
   <!-- HOW WE WORK -->
   <section class="container-x py-14 md:py-20">
     <p class="eyebrow m-0">Kako radimo</p>
-    <h2 class="h2 m-0 mt-2 max-w-[18ch]">Od udarca do sjaja, u pet koraka</h2>
+    <h2 class="h2 m-0 mt-2 max-w-[18ch]">Od udarca do sjaja u pet koraka</h2>
     <PaintStages />
   </section>
 
   <!-- HEADLIGHTS -->
   <section class="border-y border-edge bg-coal">
     <div class="container-x grid items-center gap-8 py-12 md:grid-cols-2 md:py-16">
-      <div class="order-2 md:order-1"><HeadlightSlider uid="home" /><p class="m-0 mt-2 text-center text-xs text-mute">Ilustracija. Pomerite klizač.</p></div>
+      <div class="order-2 md:order-1"><HeadlightPolish /></div>
       <div class="order-1 flex flex-col gap-4 md:order-2">
         <p class="eyebrow m-0">Farovi</p>
         <h2 class="h2 m-0">Mutni farovi slabije osvetljavaju put</h2>
-        <p class="m-0 leading-relaxed text-mute">Plastika fara vremenom požuti i zamuti se od sunca, pa svetlo slabije prolazi. Poliranjem skidamo taj sloj, a polimerizacijom dodajemo zaštitu koja far duže čuva. Obično je to mnogo jeftinije od novog fara.</p>
+        <p class="m-0 leading-relaxed text-mute">Sunce vremenom zamuti i požuti plastiku fara, pa svetlo slabije prolazi. Poliranjem skidamo oštećeni sloj, a polimerizacijom dodajemo zaštitu, koja far duže čuva od ponovnog žutila. To je obično mnogo jeftinije od novog fara.</p>
         <p class="m-0 flex flex-wrap gap-2 text-sm">
           <span class="rounded-full border border-edge px-3 py-1.5">Poliranje, par: <b class="text-white">{formatRsd(farovi.min!)}</b></span>
           <span class="rounded-full border border-edge px-3 py-1.5">Polimerizacija, par: <b class="text-white">{formatRsd(service('far-polim').min!)}</b></span>
@@ -168,7 +156,7 @@ const faqLd = {
         <span class="flex size-12 flex-none items-center justify-center rounded-2xl bg-warn/15 text-warn"><Icon name="alert" size={24} /></span>
         <span class="flex flex-col gap-1">
           <b class="font-display text-xl italic text-white md:text-2xl">Upravo ste imali udes?</b>
-          <span class="text-mute">Šta da uradite na licu mesta, kada se zove policija i kako se prijavljuje šteta.</span>
+          <span class="text-mute">Šta da uradite na licu mesta, kada da pozovete policiju i kako da prijavite štetu.</span>
         </span>
       </span>
       <span class="btn-ghost self-start md:self-auto">Pročitajte korake<Icon name="chevron-right" size={18} /></span>
@@ -182,13 +170,13 @@ const faqLd = {
       <div class="flex flex-col gap-3">
         <p class="eyebrow m-0">Kako do nas</p>
         <h2 class="h2 m-0">Radionica je u Vrbovnu, kod Lazarevca</h2>
-        <p class="m-0 leading-relaxed text-mute">Pre dolaska nas pozovite ili pošaljite sliku na Viber, da bismo Vam odmah rekli okvirnu cenu i kada možete da dovezete auto.</p>
+        <p class="m-0 leading-relaxed text-mute">Pre dolaska nas pozovite ili nam pošaljite sliku na Viber. Tako ćemo Vam odmah reći okvirnu cenu i kada možete da dovezete auto.</p>
       </div>
       <div class="card flex flex-col gap-3 p-5">
         <span class="flex items-start gap-3"><Icon name="map" class="mt-0.5 flex-none text-blue-hi" /><span><b class="text-white">{ADDRESS_LINE}</b><br /><span class="text-mute">opština {ADDRESS.area}</span></span></span>
         <span class="flex items-start gap-3"><Icon name="clock" class="mt-0.5 flex-none text-blue-hi" /><span>{HOURS.text}</span></span>
         <div class="mt-1 grid gap-2 sm:grid-cols-2">
-          <a href={MAPS_URL} target="_blank" rel="noopener" class="btn-ghost"><Icon name="map" />Otvorite mapu</a>
+          <a href={MAPS_URL} target="_blank" rel="noopener" class="btn-ghost"><Icon name="map" />Otvorite Google mapu</a>
           <a href={telHref} class="btn-blue"><Icon name="phone" />Pozovite</a>
         </div>
       </div>
@@ -213,8 +201,8 @@ const faqLd = {
   <section class="metal border-t border-edge">
     <div class="container-x flex flex-col items-start gap-5 py-14 md:flex-row md:items-center md:justify-between">
       <div class="flex flex-col gap-2">
-        <h2 class="h2 m-0">Javite se, pa da vidimo šta može</h2>
-        <p class="m-0 text-mute">Najbrže je da pošaljete sliku oštećenja na Viber i napišete marku i model automobila.</p>
+        <h2 class="h2 m-0">Pošaljite nam sliku oštećenja</h2>
+        <p class="m-0 text-mute">Odgovor ćete najbrže dobiti ako sliku pošaljete na Viber i napišete marku i model automobila.</p>
       </div>
       <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
         <a href={telHref} class="btn-blue"><Icon name="phone" />Pozovite</a>
@@ -225,21 +213,26 @@ const faqLd = {
 </Layout>
 
 <style>
+  .hero { background: radial-gradient(900px 420px at 72% 8%, rgb(10 148 224 / 0.22), transparent 60%), linear-gradient(#07090c, #040507); }
   .hero-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .hero-bg span { position: absolute; right: -2%; top: 50%; transform: translateY(-58%); font-size: clamp(180px, 34vw, 460px); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgb(53 180 255 / 0.1); }
-  .hero-bg i { position: absolute; left: -30%; height: 1px; width: 40%; background: linear-gradient(90deg, transparent, rgb(53 180 255 / 0.5), transparent); animation: streak 3.2s linear infinite; }
-  .hero-bg i:nth-of-type(1) { top: 62%; }
-  .hero-bg i:nth-of-type(2) { top: 70%; animation-delay: 1.1s; width: 25%; }
-  .hero-bg i:nth-of-type(3) { top: 78%; animation-delay: 2.2s; }
-  @keyframes streak { to { transform: translateX(400%); } }
-
-  .hero-car { position: relative; animation: drive-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both; }
-  .hero-car::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: 2%; height: 30px; background: radial-gradient(closest-side, rgb(10 148 224 / 0.35), transparent); filter: blur(8px); z-index: -1; }
-  .hero-car :global(.wheel-spin) { animation: wheel-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both; }
-  :global(html.intro) .hero-car, :global(html.intro) .hero-car :global(.wheel-spin) { animation-delay: 0.95s; }
-  .hero-car :global(.car-shine) { animation: gloss 5s ease-in-out 1.6s infinite; transform-box: fill-box; }
-  @keyframes drive-in { from { transform: translateX(70%); opacity: 0; } 30% { opacity: 1; } to { transform: none; } }
-  @keyframes wheel-in { from { transform: rotate(-900deg); } to { transform: none; } }
+  .hero-bg span { position: absolute; right: -3%; top: 46%; transform: translateY(-50%); font-size: clamp(180px, 36vw, 520px); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgb(53 180 255 / 0.09); }
+  .hero-beam { position: absolute; top: -10%; left: 52%; width: 46%; height: 95%; background: linear-gradient(180deg, rgb(160 220 255 / 0.14), transparent 75%); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); filter: blur(6px); animation: beam 6s ease-in-out infinite; }
+  @keyframes beam { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+  .hero-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background:
+    radial-gradient(60% 40% at 68% 0%, rgb(10 148 224 / 0.18), transparent 70%),
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 7px),
+    linear-gradient(transparent, rgb(0 0 0 / 0.6)); }
+  .hero-grid { display: grid; gap: 18px; grid-template-areas: "head" "car" "body"; }
+  .hg-head { grid-area: head; } .hg-car { grid-area: car; } .hg-body { grid-area: body; }
+  @media (min-width: 768px) {
+    .hero-grid { grid-template-columns: 0.85fr 1.3fr; grid-template-areas: "head car" "body car"; align-content: center; column-gap: 32px; row-gap: 22px; }
+    .hg-head { align-self: end; } .hg-body { align-self: start; }
+    .hg-car { align-self: center; margin-right: -4%; }
+  }
+  .hero-grad { background: linear-gradient(90deg, #35b4ff, #8fd8ff 50%, #0a94e0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: rgb(14 18 23 / 0.92); }
+  .stat b { font-size: clamp(26px, 5vw, 38px); line-height: 1; color: #fff; }
+  .stat > span { font-size: 13px; line-height: 1.35; color: var(--color-mute); }
 
   .teaser :global(.cm-panel) { cursor: pointer; }
   .teaser :global([data-panel="ha"]), .teaser :global([data-panel="vpd"]), .teaser :global([data-panel="bp"]) { animation: tpulse 3s ease-in-out infinite; }
@@ -247,3 +240,24 @@ const faqLd = {
   .teaser :global([data-panel="bp"]) { animation-delay: 2s; }
   @keyframes tpulse { 0%, 100% { fill: #2a3540; } 40%, 60% { fill: #0a94e0; } }
 </style>
+
+<script>
+  // Count up the years of experience when the number comes into view.
+  document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+    const end = Number(el.dataset.count);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.textContent = '0';
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / 1200);
+        el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    io.observe(el);
+  });
+</script>

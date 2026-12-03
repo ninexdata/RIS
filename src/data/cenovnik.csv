@@ -1,6 +1,6 @@
 kategorija;id;naziv;od;do;ulazi
-farbanje;farb-branik;Farbanje branika;9000;15000;Skidamo branik, brusimo i kitujemo sitna oštećenja, nanosimo podlogu, boju po kodu Vašeg vozila i lak, pa branik vraćamo na mesto.
-farbanje;farb-element;Farbanje vrata, blatobrana ili gepeka;8000;15000;Priprema površine, sitno kitovanje, podloga, boja po kodu vozila i lak. Ako je potrebno, boju utapamo u susedni deo da se razlika ne vidi.
+farbanje;farb-branik;Farbanje branika;9000;15000;Skidamo branik, brusimo i kitujemo sitna oštećenja, nanosimo podlogu, boju mešanu po fabričkom kodu Vašeg vozila i lak, pa branik vraćamo na mesto.
+farbanje;farb-element;Farbanje vrata, blatobrana ili gepeka;8000;15000;Priprema površine, sitno kitovanje, podloga, boja mešana po fabričkom kodu vozila i lak. Ako je potrebno, boju utapamo u susedni deo da se razlika ne vidi.
 farbanje;farb-veliki;Farbanje haube ili krova;14000;28000;Ista priprema kao za ostale delove, ali na većoj površini, zbog čega je potrebno više materijala i vremena.
 farbanje;farb-retro;Farbanje kućišta retrovizora;4000;7000;Skidanje kućišta, priprema, boja i lak.
 farbanje;farb-komplet;Kompletno farbanje automobila;70000;;Tačnu cenu dajemo posle pregleda, jer zavisi od stanja laka, veličine vozila i toga da li se farbaju i unutrašnji delovi.
@@ -9,6 +9,6 @@ poliranje;pol-1;Poliranje automobila, jednoslojno;13000;;Pranje i mašinsko poli
 poliranje;pol-v;Poliranje automobila, višeslojno;28000;;Više prolaza pastama različite granulacije, za lak sa više ogrebotina i hologramima od pranja.
 farovi;far-pol;Poliranje farova, par;3500;;Brušenje i poliranje oba fara, koje uklanja žutilo i zamućenje i vraća bolju vidljivost noću.
 farovi;far-polim;Polimerizacija farova, par;4000;;Poliranje i zaštitni sloj koji duže čuva far od ponovnog žutila.
-plastika;varenje;Varenje plastike;;;Spajamo napukle branike, nosače, maske i druge plastične delove istim materijalom, umesto kupovine novog dela. Cenu dajemo po slici, jer zavisi od pukotine.
+plastika;varenje;Varenje plastike;;;Spajamo napukle branike, nosače, maske i druge plastične delove, pa ne morate da kupujete nov deo. Cenu dajemo po slici, jer zavisi od pukotine.
 limarija;limar;Ispravljanje udubljenja;;;Vraćamo oblik limu, a zatim kitujemo i farbamo. Cenu dajemo po slici ili posle pregleda, jer zavisi od veličine i mesta udubljenja.
 slep;slep;Šlep služba;;;Ako auto posle udesa ili kvara ne može da se vozi, dolazimo po njega i vozimo ga u našu radionicu. Cena zavisi od udaljenosti i dogovaramo je telefonom, pre polaska.

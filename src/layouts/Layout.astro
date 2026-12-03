@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import SvgDefs from '../components/SvgDefs.astro';
-import RimLoader from '../components/RimLoader.astro';
 import { allServices } from '../data/prices';
 import { NAME, telHref, viberHref, PHONE_DISPLAY, PHONE_E164, ADDRESS, ADDRESS_LINE, HOURS, MAPS_URL, INSTAGRAM, FACEBOOK, FIRM } from '../data/site';
 import { url } from '../scripts/url';
@@ -15,9 +14,8 @@ interface Props {
   noindex?: boolean;
   schema?: Record<string, unknown>[];
   crumbs?: Crumb[];
-  intro?: boolean;
 }
-const { page, title, description, noindex = false, schema = [], crumbs, intro = false } = Astro.props;
+const { page, title, description, noindex = false, schema = [], crumbs } = Astro.props;
 const site = Astro.site ?? new URL('http://localhost:4321');
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(url('/og.png'), site).href;
@@ -90,7 +88,6 @@ const nav: [string, string, Props['page'] | ''][] = [
   </head>
   <body class="pb-[88px] md:pb-0">
     <SvgDefs />
-    {intro && <RimLoader />}
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-blue focus:px-4 focus:py-3 focus:text-white">Preskočite na sadržaj</a>
 
     <header class="sticky top-0 z-40 border-b border-edge/70 bg-night/85 backdrop-blur-md">
@@ -202,7 +199,7 @@ const nav: [string, string, Props['page'] | ''][] = [
         var wd = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[parts.find(function (p) { return p.type === 'weekday'; }).value];
         var h = Number(parts.find(function (p) { return p.type === 'hour'; }).value);
         var open = hours.days.indexOf(wd) !== -1 && h >= hours.open && h < hours.close;
-        el.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:' + (open ? '#3ddc84' : '#ff5a4f') + '"></span>' + (open ? 'Sada radimo, do ' + hours.close + ' h' : 'Sada ne radimo');
+        el.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:' + (open ? '#3ddc84' : '#ff5a4f') + '"></span>' + (open ? 'Otvoreno do ' + hours.close + ' h' : 'Trenutno zatvoreno');
         el.hidden = false;
       })();
     </script>

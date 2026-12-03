@@ -18,7 +18,7 @@ const data = calcData();
     <div class="container-x flex flex-col gap-3 py-8 md:py-12">
       <p class="eyebrow m-0">Kalkulator</p>
       <h1 class="display m-0 text-[32px] leading-[1.02] md:text-[50px]">Koliko košta popravka?</h1>
-      <p class="m-0 max-w-[62ch] leading-relaxed text-mute">Izaberite vrstu oštećenja i dodirnite delove na autu. Cena je okvirna i služi da znate red veličine. Tačnu cenu kažemo kada vidimo auto ili slike.</p>
+      <p class="m-0 max-w-[62ch] leading-relaxed text-mute">Izaberite vrstu oštećenja i dodirnite delove na autu. Cena je okvirna i služi da znate otprilike koliko će popravka koštati. Tačnu cenu dajemo kada vidimo auto ili slike.</p>
     </div>
   </section>
 
@@ -186,7 +186,7 @@ const data = calcData();
       let text = range(lo, hi);
       if (did === 'u') { text += ' + limarija'; notes.add('Limarski rad za udubljenja procenjujemo po slici, jer zavisi od veličine i mesta udubljenja.'); }
       if (did === 'p') { text += ' + varenje'; notes.add('Varenje plastike procenjujemo po slici, jer zavisi od dužine pukotine i nosača.'); }
-      if (did === 'z') { text += ' + deo'; notes.add('Novi deo se plaća posebno, po računu. Kažemo Vam cenu pre naručivanja.'); }
+      if (did === 'z') { text += ' + deo'; notes.add('Novi deo se plaća posebno, po računu. Cenu dela kažemo pre naručivanja.'); }
       lines.push({ label: `${p.label}, ${d.short.toLowerCase()}`, text });
     }
     const far = D.extras.far.find((o) => o.id === state.far);

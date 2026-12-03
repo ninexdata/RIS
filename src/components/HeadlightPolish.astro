@@ -1,0 +1,149 @@
+---
+// Headlight polishing on a loop: the polisher clears the yellow haze, the light comes on,
+// then the lens slowly yellows again. Runs only while it is on screen.
+const lens = 'M30,78 Q62,32 196,38 Q258,42 292,72 Q302,112 274,146 Q172,168 62,146 Q22,126 30,78 Z';
+---
+<div class="hp" data-hp>
+  <svg viewBox="0 0 360 210" class="hp-svg" role="img" aria-label="Animacija poliranja fara">
+    <defs>
+      <clipPath id="hp-lens"><path d={lens} /></clipPath>
+      <mask id="hp-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="210">
+        <rect width="360" height="210" fill="#fff" />
+        <g data-hp-trail></g>
+      </mask>
+      <filter id="hp-noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" /><feColorMatrix values="0 0 0 0 0.86  0 0 0 0 0.74  0 0 0 0 0.38  0 0 0 0.6 0" /></filter>
+      <linearGradient id="hp-beam" x1="0" x2="1"><stop offset="0" stop-color="#e6f6ff" stop-opacity="0.85" /><stop offset="1" stop-color="#e6f6ff" stop-opacity="0" /></linearGradient>
+      <radialGradient id="hp-pad"><stop offset="0" stop-color="#ffb15e" /><stop offset="0.7" stop-color="#ff8a1f" /><stop offset="1" stop-color="#c25a00" /></radialGradient>
+      <linearGradient id="hp-shine" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.5" /><stop offset="0.45" stop-color="#fff" stop-opacity="0" /></linearGradient>
+    </defs>
+
+    <!-- light beam, behind everything on the right -->
+    <path class="hp-beam" data-hp-beam d="M280,70 L360,20 L360,200 L280,140 Z" fill="url(#hp-beam)" opacity="0" />
+
+    <!-- body panel around the lamp -->
+    <path d="M14,80 Q50,18 198,24 Q270,28 308,66 Q322,116 288,158 Q172,186 54,160 Q6,136 14,80 Z" fill="#0a94e0" />
+    <path d="M14,80 Q50,18 198,24 Q270,28 308,66" fill="none" stroke="#8fd8ff" stroke-width="3" opacity="0.6" />
+
+    <!-- clear lamp inside -->
+    <g clip-path="url(#hp-lens)">
+      <rect width="360" height="210" fill="#0b1117" />
+      <circle cx="116" cy="92" r="36" fill="#1d2a35" /><circle cx="116" cy="92" r="26" fill="#c9d6e0" /><circle cx="116" cy="92" r="13" fill="#fff" class="hp-bulb" />
+      <circle cx="222" cy="90" r="28" fill="#1d2a35" /><circle cx="222" cy="90" r="18" fill="#c9d6e0" /><circle cx="222" cy="90" r="9" fill="#fff" class="hp-bulb" />
+      <path d="M46,128 Q156,146 268,128" stroke="#35b4ff" stroke-width="5" fill="none" stroke-linecap="round" class="hp-drl" />
+      <rect class="hp-glow" data-hp-glow width="360" height="210" fill="#e6f6ff" opacity="0" />
+      <path d={lens} fill="url(#hp-shine)" />
+      <!-- yellow haze, wiped away by the trail in the mask -->
+      <g data-hp-haze mask="url(#hp-mask)">
+        <rect width="360" height="210" fill="#c9a24a" opacity="0.6" />
+        <rect width="360" height="210" filter="url(#hp-noise)" />
+        <rect width="360" height="210" fill="#ece1bf" opacity="0.3" />
+      </g>
+    </g>
+    <path d={lens} fill="none" stroke="#022a42" stroke-width="3" />
+
+    <!-- polisher: foam pad and machine head -->
+    <g data-hp-tool transform="translate(-80 -80)">
+      <rect x="10" y="-62" width="34" height="70" rx="12" fill="#1b2128" stroke="#3b4652" stroke-width="2" transform="rotate(32)" />
+      <circle r="38" fill="#2a333d" />
+      <g class="hp-spin">
+        <circle r="34" fill="url(#hp-pad)" />
+        <path d="M0,-30 Q14,-6 0,0 Q-14,6 0,30 M-30,0 Q-6,-14 0,0 Q6,14 30,0" stroke="#c25a00" stroke-width="2.5" fill="none" opacity="0.7" />
+      </g>
+      <circle r="7" fill="#1b2128" />
+    </g>
+  </svg>
+  <span class="hp-tag" data-hp-tag>Požuteo far</span>
+</div>
+
+<style>
+  .hp { position: relative; }
+  .hp-svg { display: block; width: 100%; overflow: visible; }
+  .hp-spin { animation: spin 0.25s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .hp-tag { position: absolute; left: 10px; top: 6px; padding: 4px 12px; border-radius: 999px; background: rgb(0 0 0 / 0.65); border: 1px solid #2a333d; font-size: 13px; font-weight: 700; color: #fff; transition: background 0.3s; }
+  .hp-tag[data-ok] { background: #0a94e0; border-color: #35b4ff; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hp]').forEach((root) => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const trail = root.querySelector<SVGGElement>('[data-hp-trail]')!;
+    const haze = root.querySelector<SVGGElement>('[data-hp-haze]')!;
+    const tool = root.querySelector<SVGGElement>('[data-hp-tool]')!;
+    const beam = root.querySelector<SVGPathElement>('[data-hp-beam]')!;
+    const glow = root.querySelector<SVGRectElement>('[data-hp-glow]')!;
+    const tag = root.querySelector<HTMLElement>('[data-hp-tag]')!;
+    const setTag = (t: string, ok = false) => { if (tag.textContent !== t) tag.textContent = t; tag.toggleAttribute('data-ok', ok); };
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // static: clean lamp, light on
+      haze.setAttribute('opacity', '0');
+      beam.setAttribute('opacity', '1');
+      tool.setAttribute('opacity', '0');
+      setTag('Čist far', true);
+      return;
+    }
+
+    // zigzag path over the lens: three passes
+    const rows = [72, 102, 132];
+    const POLISH = 3.6, EXIT = 0.6, LIT = 2.4, FADE = 1.6;
+    const CYCLE = POLISH + EXIT + LIT + FADE;
+    const pathAt = (k: number): [number, number] => {
+      const seg = Math.min(rows.length - 1, Math.floor(k * rows.length));
+      const local = k * rows.length - seg;
+      const dir = seg % 2 === 0 ? 1 : -1;
+      const x = dir > 0 ? 50 + local * 240 : 290 - local * 240;
+      const yNext = rows[Math.min(rows.length - 1, seg + 1)];
+      const y = rows[seg] + (local > 0.9 ? (local - 0.9) * 10 * (yNext - rows[seg]) : 0);
+      return [x, y];
+    };
+    let start = 0, running = false, lastDot = 0, cycleId = -1;
+    function reset() {
+      trail.replaceChildren();
+      haze.setAttribute('opacity', '1');
+    }
+    function frame(now: number) {
+      if (!running) return;
+      if (!start) start = now;
+      const t = ((now - start) / 1000) % CYCLE;
+      const id = Math.floor((now - start) / 1000 / CYCLE);
+      if (id !== cycleId) { cycleId = id; reset(); }
+
+      if (t < POLISH) {
+        const [x, y] = pathAt(t / POLISH);
+        const wx = x + Math.cos(now / 40) * 5, wy = y + Math.sin(now / 40) * 5;
+        tool.setAttribute('transform', `translate(${wx.toFixed(1)} ${wy.toFixed(1)})`);
+        if (now - lastDot > 16) {
+          lastDot = now;
+          const c = document.createElementNS(NS, 'circle');
+          c.setAttribute('cx', wx.toFixed(1)); c.setAttribute('cy', wy.toFixed(1)); c.setAttribute('r', '30'); c.setAttribute('fill', '#000');
+          trail.appendChild(c);
+        }
+        beam.setAttribute('opacity', '0'); glow.setAttribute('opacity', '0');
+        setTag(t < 0.25 ? 'Požuteo far' : 'Poliranje');
+      } else if (t < POLISH + EXIT) {
+        const k = (t - POLISH) / EXIT;
+        haze.setAttribute('opacity', String(1 - k));
+        tool.setAttribute('transform', `translate(${(290 + k * 120).toFixed(1)} ${(132 + k * 120).toFixed(1)})`);
+      } else if (t < POLISH + EXIT + LIT) {
+        haze.setAttribute('opacity', '0');
+        const k = Math.min(1, (t - POLISH - EXIT) / 0.35);
+        beam.setAttribute('opacity', String(k));
+        glow.setAttribute('opacity', String(k * 0.12));
+        tool.setAttribute('transform', 'translate(-80 -80)');
+        setTag('Čist far', true);
+      } else {
+        const k = (t - POLISH - EXIT - LIT) / FADE;
+        beam.setAttribute('opacity', String(1 - k));
+        glow.setAttribute('opacity', String((1 - k) * 0.12));
+        trail.replaceChildren();
+        haze.setAttribute('opacity', String(k));
+        setTag('Požuteo far');
+      }
+      requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !running) { running = true; start = 0; cycleId = -1; requestAnimationFrame(frame); }
+      else if (!e.isIntersecting) running = false;
+    }, { threshold: 0.2 }).observe(root);
+  });
+</script>

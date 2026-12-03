@@ -1,0 +1,140 @@
+---
+// Tuned sports coupe, side view, front to the right. Original drawing, no real make or badge.
+// Body colour comes from the CSS variable --car, so it can be repainted live.
+// stages = repair layers on the door (used in "Kako radimo"), livery = racing stripes and RIS decal,
+// glow = blue neon under the car.
+import Wheel from './Wheel.astro';
+interface Props { uid: string; stages?: boolean; livery?: boolean; glow?: boolean; class?: string }
+const { uid, stages = false, livery = true, glow = true, class: className } = Astro.props;
+const body = 'M46,212 L30,200 Q22,176 30,150 L40,138 Q92,124 156,118 Q238,82 310,78 L356,80 Q392,86 440,122 Q530,134 608,150 Q634,158 638,180 L632,202 L610,212 L556,212 A58,58 0 0 0 444,212 L208,212 A58,58 0 0 0 92,212 Z';
+const door = 'M216,124 L376,124 L376,210 L216,210 Z';
+---
+<svg viewBox="0 0 660 260" class:list={['tc', className]} role="img" aria-label="Ilustracija sportskog automobila">
+  <defs>
+    <clipPath id={`tc-body-${uid}`}><path d={body} /></clipPath>
+    <clipPath id={`tc-door-${uid}`}><path d={door} /></clipPath>
+    <linearGradient id={`tc-shade-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.38" />
+      <stop offset="0.32" stop-color="#fff" stop-opacity="0.05" />
+      <stop offset="0.62" stop-color="#000" stop-opacity="0.08" />
+      <stop offset="1" stop-color="#000" stop-opacity="0.6" />
+    </linearGradient>
+    <linearGradient id={`tc-shine-${uid}`} x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id={`tc-neon-${uid}`}>
+      <stop offset="0" stop-color="#5fc6ff" stop-opacity="0.95" />
+      <stop offset="0.45" stop-color="#0a94e0" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#0a94e0" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id={`tc-light-${uid}`}>
+      <stop offset="0" stop-color="#ff5a4f" stop-opacity="0.8" />
+      <stop offset="1" stop-color="#ff5a4f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  {glow && (
+    <g class="tc-neon">
+      <ellipse cx="330" cy="240" rx="330" ry="22" fill={`url(#tc-neon-${uid})`} />
+      <ellipse cx="330" cy="224" rx="230" ry="6" fill="#9fe0ff" class="tc-neon-tube" />
+    </g>
+  )}
+  {!glow && <ellipse cx="330" cy="240" rx="300" ry="9" fill="#000" opacity="0.6" />}
+
+  <!-- spoiler stands and wing, behind the body -->
+  <g fill="#0f1318">
+    <path d="M72,122 L66,98 L72,97 L80,121 Z M118,118 L114,94 L120,93 L126,117 Z" />
+  </g>
+
+  <!-- dark wheel arches -->
+  <path d="M94,212 A56,56 0 0 1 206,212 Z M444,212 A56,56 0 0 1 556,212 Z" fill="#030405" />
+  <!-- body -->
+  <path d={body} class="tc-body" />
+  <g clip-path={`url(#tc-body-${uid})`}>
+    <rect x="0" y="70" width="660" height="150" fill={`url(#tc-shade-${uid})`} />
+    <path d="M36,150 Q330,118 630,152 L630,158 Q330,128 36,158 Z" fill="#fff" opacity="0.28" />
+    {livery && (
+      <g class="tc-livery">
+        <path d="M20,166 L650,176 L650,188 L20,178 Z" fill="#f4f6f8" />
+        <path d="M20,182 L650,192 L650,196 L20,186 Z" fill="#07090c" />
+        <path d="M470,150 L520,150 L478,212 L428,212 Z" fill="#f4f6f8" opacity="0.92" />
+        <path d="M528,152 L548,152 L506,212 L486,212 Z" fill="#07090c" opacity="0.85" />
+        <text x="292" y="160" text-anchor="middle" class="tc-decal">RIS</text>
+      </g>
+    )}
+    {stages && (
+      <g clip-path={`url(#tc-door-${uid})`}>
+        <g class="st-layer" data-st="damage">
+          <path d="M248,140 Q284,166 330,150 Q308,180 264,176 Q244,164 248,140 Z" fill="#021b2a" opacity="0.75" />
+          <path d="M252,144 Q284,162 324,152" stroke="#bfe6ff" stroke-width="1.6" fill="none" opacity="0.7" />
+          <path d="M226,134 L352,186 M236,128 L362,178 M222,150 L330,198" stroke="#e7eef4" stroke-width="1.3" opacity="0.85" />
+        </g>
+        <g class="st-layer" data-st="metal">
+          <ellipse cx="290" cy="162" rx="62" ry="34" fill="#aab3bc" />
+          <ellipse cx="290" cy="162" rx="62" ry="34" fill="none" stroke="#5d6770" stroke-width="1" />
+          <path d="M244,156 Q290,148 336,160" stroke="#eef2f5" stroke-width="2" fill="none" opacity="0.7" />
+        </g>
+        <g class="st-layer" data-st="primer">
+          <rect x="210" y="118" width="172" height="96" fill="#8f979f" />
+          <ellipse cx="290" cy="162" rx="54" ry="30" fill="#b0a68a" opacity="0.85" />
+        </g>
+        <g class="st-layer" data-st="gloss">
+          <rect class="st-shine" x="170" y="110" width="70" height="110" fill={`url(#tc-shine-${uid})`} />
+        </g>
+      </g>
+    )}
+    <rect class="tc-shine" x="-120" y="60" width="110" height="170" fill={`url(#tc-shine-${uid})`} />
+  </g>
+
+  <!-- glass, pillars, seams -->
+  <path d="M182,120 Q240,93 306,89 L350,91 Q380,96 414,121 Z" fill="url(#g-glass)" />
+  <path d="M196,116 Q244,96 300,92" stroke="#fff" stroke-width="2" opacity="0.22" fill="none" />
+  <path d="M316,89 L318,122" stroke="#07090c" stroke-width="7" />
+  <g stroke="#07090c" stroke-width="1.6" fill="none" opacity="0.75">
+    <path d="M216,124 L218,206" />
+    <path d="M376,122 Q390,162 382,206" />
+    <path d="M440,124 L470,132" />
+  </g>
+  <rect x="330" y="134" width="24" height="5" rx="2.5" fill="#07090c" opacity="0.8" />
+  <g stroke="#07090c" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <path d="M404,150 L392,168 M414,150 L402,168 M424,150 L412,168" />
+  </g>
+  <!-- hood scoop and mirror -->
+  <path d="M470,130 L528,137 L518,142 L474,136 Z" fill="#07090c" opacity="0.85" />
+  <path d="M410,122 Q418,108 436,111 L436,124 Z" class="tc-body" stroke="#07090c" stroke-width="1.2" />
+
+  <!-- wing -->
+  <path d="M18,92 L144,85 Q150,85 150,91 L148,98 L22,105 Q16,100 18,92 Z" fill="#0f1318" />
+  <path d="M20,93 L146,86" stroke="#35b4ff" stroke-width="2" />
+  <path d="M16,84 L26,84 L28,110 L18,110 Z" fill="#0f1318" />
+
+  <!-- splitter, skirt, diffuser -->
+  <path d="M560,210 L648,206 L646,216 L558,218 Z" fill="#0b0e12" />
+  <path d="M206,208 L446,208 L446,217 L206,217 Z" fill="#0b0e12" />
+  <path d="M206,210 L446,210" stroke="#35b4ff" stroke-width="1.5" />
+  <path d="M38,208 L98,211 L94,221 L44,219 Z" fill="#0b0e12" />
+  <path d="M52,211 L52,219 M64,212 L64,220 M76,212 L76,220" stroke="#2a333d" stroke-width="2" />
+  <circle cx="34" cy="200" r="6" fill="#0b0e12" stroke="#59636e" stroke-width="2" />
+
+  <!-- lights -->
+  <path d="M564,148 Q604,154 628,167 L621,174 Q596,163 560,157 Z" fill="#eef8ff" />
+  <path d="M568,153 Q600,158 620,168" stroke="#35b4ff" stroke-width="2.5" fill="none" />
+  <ellipse cx="30" cy="150" rx="26" ry="14" fill={`url(#tc-light-${uid})`} class="tc-tail-glow" />
+  <path d="M28,146 L72,138 L70,146 L30,156 Z" fill="#ff3b30" />
+
+  <Wheel x={150} y={190} r={46} sport />
+  <Wheel x={500} y={190} r={46} sport />
+</svg>
+
+<style>
+  .tc { overflow: visible; }
+  .tc :global(.tc-body) { fill: var(--car, #0a94e0); transition: fill 0.7s ease; }
+  .tc-neon-tube { filter: blur(5px); }
+  .tc-decal { font: 900 italic 30px var(--font-display); font-stretch: 125%; fill: #f4f6f8; stroke: #07090c; stroke-width: 1.5; paint-order: stroke; letter-spacing: 1px; }
+  .tc-neon { animation: neon 2.4s ease-in-out infinite; }
+  @keyframes neon { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+  .tc-shine { animation: tc-gloss 6s ease-in-out 2s infinite; }
+  @keyframes tc-gloss { 0%, 70% { transform: translateX(0) skewX(-20deg); } 100% { transform: translateX(900px) skewX(-20deg); } }
+</style>

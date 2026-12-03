@@ -15,11 +15,11 @@ export const ADDRESS = {
   area: 'Lazarevac',
 };
 export const ADDRESS_LINE = `${ADDRESS.street}, ${ADDRESS.postal} ${ADDRESS.place}`;
-// Opens Google Maps directions. No map is embedded, so the site sets no cookies.
-export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Auto servis RIS, ${ADDRESS.street}, ${ADDRESS.place}`)}`;
+// Google Maps page of the shop (link from the owner). No map is embedded, so the site sets no cookies.
+export const MAPS_URL = 'https://maps.app.goo.gl/TC8oofh21oNeGYLS6';
 
 // Working hours. Days: 1 = Monday ... 7 = Sunday.
-export const HOURS = { text: 'Ponedeljak do subota, 9 do 17 h', days: [1, 2, 3, 4, 5, 6], open: 9, close: 17 };
+export const HOURS = { text: 'Od ponedeljka do subote, od 9 do 17 časova', short: 'Pon. do sub. od 9 do 17 h', days: [1, 2, 3, 4, 5, 6], open: 9, close: 17 };
 
 export const INSTAGRAM = 'https://www.instagram.com/auto_servis_ris/';
 export const FACEBOOK = 'https://www.facebook.com/autoservisris/';

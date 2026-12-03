@@ -1,0 +1,95 @@
+---
+// Hero car on wet asphalt. On load a spray gun paints the livery, then the neon comes on.
+// The colour buttons repaint the car live, with the same spray pass.
+import TunedCar from './TunedCar.astro';
+import SprayGun from './SprayGun.astro';
+const colors = [
+  { name: 'RIS plava', car: '#0a94e0', stripe: '#f4f6f8' },
+  { name: 'Crvena', car: '#d62f2a', stripe: '#f4f6f8' },
+  { name: 'Narandžasta', car: '#ff7417', stripe: '#07090c' },
+  { name: 'Žuta', car: '#f2c218', stripe: '#07090c' },
+  { name: 'Bela', car: '#e8ecf0', stripe: '#0a94e0' },
+  { name: 'Crna', car: '#16191d', stripe: '#0a94e0' },
+];
+---
+<div class="hs" data-hero-stage>
+  <div class="hs-car" data-hs-car>
+    <TunedCar uid="hero" class="w-full" />
+    <div class="hs-gun" aria-hidden="true"><SprayGun class="h-full w-full" /></div>
+    <div class="hs-mist" aria-hidden="true">{Array.from({ length: 8 }, () => <i></i>)}</div>
+  </div>
+  <div class="hs-colors">
+    <span class="text-[13px] font-semibold text-mute">Isprobajte boju:</span>
+    <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Boja automobila">
+      {colors.map((c, i) => (
+        <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} aria-label={c.name} title={c.name} data-car={c.car} data-stripe={c.stripe} class="hs-swatch" style={`--sw:${c.car}`}></button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .hs { position: relative; display: flex; flex-direction: column; gap: 14px; }
+  .hs-car { position: relative; --stripe: #f4f6f8; -webkit-box-reflect: below -4px linear-gradient(transparent 62%, rgb(255 255 255 / 0.16)); }
+  .hs-car :global(.tc-livery path[fill="#f4f6f8"]) { fill: var(--stripe); transition: fill 0.7s; }
+  .hs-car :global(.tc-decal) { fill: var(--stripe); transition: fill 0.7s; }
+
+  /* livery is sprayed on when the page opens */
+  .hs-car :global(.tc-livery) { clip-path: inset(0 100% 0 0); animation: hs-livery 1.5s 0.45s cubic-bezier(0.55, 0, 0.45, 1) forwards; }
+  @keyframes hs-livery { to { clip-path: inset(0 0 0 0); } }
+  .hs-gun { position: absolute; top: 4%; left: 3%; width: 17%; aspect-ratio: 1; opacity: 0; pointer-events: none; transform: translate(-8%, -42%) rotate(-32deg); transform-origin: 0 48%; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.55)); animation: hs-gun 1.5s 0.45s cubic-bezier(0.55, 0, 0.45, 1) forwards; }
+  @keyframes hs-gun {
+    0% { left: 3%; opacity: 0; }
+    10% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { left: 98%; opacity: 0; }
+  }
+  .hs-mist { position: absolute; top: 40%; left: 3%; width: 10%; height: 30%; pointer-events: none; opacity: 0; animation: hs-mist 1.5s 0.45s cubic-bezier(0.55, 0, 0.45, 1) forwards; }
+  @keyframes hs-mist { 0% { left: 1%; opacity: 0; } 10%, 88% { opacity: 1; } 100% { left: 92%; opacity: 0; } }
+  .hs-mist i { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--stripe); filter: blur(4px); opacity: 0; animation: hs-dot 0.6s ease-out infinite; }
+  .hs-mist i:nth-child(odd) { background: #35b4ff; }
+  .hs-mist i:nth-child(1) { left: 0; animation-delay: 0s; }
+  .hs-mist i:nth-child(2) { left: 30%; animation-delay: 0.1s; }
+  .hs-mist i:nth-child(3) { left: 60%; animation-delay: 0.2s; }
+  .hs-mist i:nth-child(4) { left: 15%; animation-delay: 0.3s; }
+  .hs-mist i:nth-child(5) { left: 45%; animation-delay: 0.4s; }
+  .hs-mist i:nth-child(6) { left: 75%; animation-delay: 0.15s; }
+  .hs-mist i:nth-child(7) { left: 5%; animation-delay: 0.35s; }
+  .hs-mist i:nth-child(8) { left: 90%; animation-delay: 0.25s; }
+  @keyframes hs-dot { 0% { transform: translate(0, -24px) scale(0.4); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translate(-8px, 30px) scale(1.8); opacity: 0; } }
+
+  /* neon comes on after the paint job */
+  .hs-car :global(.tc-neon) { opacity: 0; animation: hs-neon-on 0.5s 2s steps(4) forwards, neon 2.4s 2.5s ease-in-out infinite; }
+  @keyframes hs-neon-on { 0% { opacity: 0; } 25% { opacity: 0.9; } 50% { opacity: 0.1; } 100% { opacity: 1; } }
+
+  /* repaint: same spray pass, shorter */
+  .hs-car[data-repaint] .hs-gun { animation: hs-gun 0.8s cubic-bezier(0.55, 0, 0.45, 1) forwards; }
+  .hs-car[data-repaint] .hs-mist { animation: hs-mist 0.8s cubic-bezier(0.55, 0, 0.45, 1) forwards; }
+
+  .hs-colors { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin-top: 15%; position: relative; z-index: 1; }
+  .hs-swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #2a333d; background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 45%), var(--sw); cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+  .hs-swatch:hover { transform: scale(1.1); }
+  .hs-swatch[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 3px rgb(53 180 255 / 0.5); }
+  @supports not (-webkit-box-reflect: below 0) { .hs-colors { margin-top: 4%; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach((stage) => {
+    const car = stage.querySelector<HTMLElement>('[data-hs-car]')!;
+    const swatches = [...stage.querySelectorAll<HTMLButtonElement>('[data-car]')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    swatches.forEach((b) => b.addEventListener('click', () => {
+      swatches.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      if (!reduced) {
+        car.removeAttribute('data-repaint');
+        void car.offsetWidth; // restart the spray pass
+        car.setAttribute('data-repaint', '');
+      }
+      // paint lands a moment after the gun starts moving
+      setTimeout(() => {
+        car.style.setProperty('--car', b.dataset.car!);
+        car.style.setProperty('--stripe', b.dataset.stripe!);
+      }, reduced ? 0 : 150);
+    }));
+  });
+</script>
